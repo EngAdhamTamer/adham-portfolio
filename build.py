@@ -62,6 +62,7 @@ PROJECTS = [
              ("42", "avatar blendshapes"), ("2", "safety engines, shadow mode"), ("78", "commits")],
     sections=[
       ("01", "Context", """
+        <p>AI Doctor Friend is my graduation project, running October to July.</p>
         <p>An Egyptian clinic runs on a conversation: part English medical vocabulary, part Egyptian Arabic, spoken fast, in a room with the next patient already waiting. The note gets written afterwards, from memory, and the prescription gets checked against whatever the doctor remembers of the patient's other medication.</p>
         <p>AI Doctor Ninu was built for that room rather than for a clean dictation demo. It has to hear the dialect, keep the record as the visit happens, and catch the interaction nobody has time to look up.</p>"""),
       ("02", "What it does", """

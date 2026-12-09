@@ -158,7 +158,7 @@ def topnav():
   <a class="brand" href="index.html" aria-label="Adham Tamer, home"><i class="mark"></i><span>Adham Tamer</span></a>
   <nav>{links}</nav>
   <button class="cmd" type="button" aria-label="Open command palette" data-palette-open><span>Jump to</span><kbd>⌘K</kbd></button>
-  <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-menu-open><span class="mb-txt">Menu</span><i></i><i></i></button>
+  <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-menu-open><span class="mb-ico" aria-hidden="true"><i></i><i></i><i></i></span></button>
 </header>"""
 
 
@@ -192,8 +192,8 @@ def menu():
     return f"""<dialog class="menu" id="menu" aria-label="Menu">
   <div class="menu-in">
     <div class="menu-top">
-      <span class="mono">Adham Tamer</span>
-      <button class="menu-close mono" type="button" data-menu-close aria-label="Close menu">Close</button>
+      <span class="mono">Index</span>
+      <button class="menu-btn menu-btn-sheet" type="button" data-menu-close aria-label="Close menu" aria-expanded="true"><span class="mb-ico" aria-hidden="true"><i></i><i></i><i></i></span></button>
     </div>
     <nav class="menu-nav">{items}</nav>
     <div class="menu-cases">
@@ -340,6 +340,13 @@ def build_home():
       <span class="num mono">04</span>
       <h2>How I got here</h2>
     </div>
+    <figure class="about-portrait">
+      <picture>
+        <source type="image/webp" srcset="adham-480.webp 480w, adham-900.webp 900w" sizes="74vw">
+        <img src="adham-900.jpg" srcset="adham-480.jpg 480w, adham-900.jpg 900w" sizes="74vw"
+             width="900" height="854" alt="Adham Tamer" loading="lazy" decoding="async">
+      </picture>
+    </figure>
     <ol class="timeline">{timeline}</ol>
     <div class="two-col">
       <div>
