@@ -83,7 +83,8 @@ PROJECTS = [
       ("05", "Result", """
         <p>First place at CU-AI NEXUS 2026, Cairo University, with a seven-person team from different universities and an EGP 100,000 team prize. The event drew 1,033 students on 217 teams from 36 universities, judged by 40 experts.</p>
         <p>The win was covered on Egyptian television: Channel Four, Al-Qanat Al-Rabea, ran a report on the team and the prize on its Al-Qanal Al-Youm programme.</p>
-        <p>Prof. Adel Hassan, President of New Ismailia National University, honoured the team for the first place and the EGP 100,000 prize, together with Prof. Osama Nassar, Dean of the Faculty of Engineering.</p>"""),
+        <p>Prof. Adel Hassan, President of New Ismailia National University, honoured the team for the first place and the EGP 100,000 prize, together with Prof. Osama Nassar, Dean of the Faculty of Engineering.</p>
+        <p>The project did not stop at the competition. Under the name AIFriendDoc the system is live as a product at Yashfii: <a href="https://doctor.yashfii.com" target="_blank" rel="noopener">doctor.yashfii.com</a>. AI Doctor Friend is the project the team built and took to CU-AI NEXUS; AIFriendDoc is the name it ships under.</p>"""),
     ],
     pipe=[("01", "Listen", "Chrome Web Speech API in ar-EG, plus faster-whisper-medium with speaker diarization"),
           ("02", "Understand", "Gemma 4 31B on hosted inference, or gemma4:e4b locally through Ollama"),

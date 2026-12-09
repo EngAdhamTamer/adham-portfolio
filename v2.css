@@ -392,6 +392,8 @@ em{font-style:normal;color:var(--accent)}
 .case-body .main p{margin:0 0 1.1rem;max-width:62ch}
 .case-body .main ul{margin:0 0 1.1rem;padding-left:1.1rem;max-width:62ch}
 .case-body .main li{margin-bottom:.5rem}
+.case-body .main a{color:var(--paper);text-decoration:underline;text-decoration-color:rgba(255,90,31,.55);text-underline-offset:3px;transition:color .3s,text-decoration-color .3s}
+.case-body .main a:hover{color:var(--accent);text-decoration-color:var(--accent)}
 .case-body .main b{color:var(--paper);font-weight:600}
 .pipe{display:grid;gap:1px;background:var(--line);margin:1rem 0}
 .pipe > div{background:var(--ink);display:grid;grid-template-columns:2.4rem 1fr;gap:1rem;padding:.9rem 1.1rem;align-items:baseline}
