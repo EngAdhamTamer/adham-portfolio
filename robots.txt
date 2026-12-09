@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://engadhamtamer.github.io/adham-portfolio/sitemap.xml

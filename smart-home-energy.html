@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Home Energy · Adham Tamer</title>
+<meta name="description" content="A Q-learning agent that cuts simulated household consumption by 10.78% and runs on a Pi.">
+<link rel="canonical" href="https://engadhamtamer.github.io/adham-portfolio/smart-home-energy.html">
+<meta name="theme-color" content="#EFEAE0">
+<meta name="author" content="Adham Tamer">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Smart Home Energy · Adham Tamer">
+<meta property="og:description" content="A Q-learning agent that cuts simulated household consumption by 10.78% and runs on a Pi.">
+<meta property="og:url" content="https://engadhamtamer.github.io/adham-portfolio/smart-home-energy.html">
+<meta property="og:image" content="https://engadhamtamer.github.io/adham-portfolio/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23131211'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='13' fill='%23EFEAE0' text-anchor='middle'%3EAT%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<script>document.documentElement.className+=" js";</script>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="rail" aria-hidden="true"><span>Adham Tamer · AI engineer · Ismailia, Egypt</span></div>
+<header class="top" id="top">
+  <a class="brand" href="index.html" aria-label="Adham Tamer, home">
+    <span class="brand-mark" aria-hidden="true">AT</span>
+    <span class="brand-name">Adham Tamer</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="index.html#work">Work</a>
+    <a href="index.html#apex">Apex</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#contact" class="hide-sm">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="case-head wrap">
+    <a class="back mono" href="index.html#work">← All work</a>
+    <p class="mono" style="color:var(--accent);margin-bottom:1rem">Project 04 / 08</p>
+    <h1>Smart Home Energy</h1>
+    <p class="case-lede">A Q-learning agent that learns when to move a kilowatt hour, and does it on a Raspberry Pi.</p>
+    <div class="case-meta">
+      <div><span class="k">Role</span><span class="v">Solo, reinforcement learning</span></div>
+      <div><span class="k">Year</span><span class="v">Nov – Dec 2025</span></div>
+      <div><span class="k">Stack</span><span class="v">Python · Q-learning · pandas · NumPy · Raspberry Pi</span></div>
+      <div><span class="k">Links</span><span class="v"><a href="https://github.com/EngAdhamTamer/smart-home-energy-optimization" target="_blank" rel="noopener">GitHub</a></span></div>
+    </div>
+    <div class="metrics"><div><b>10.78%</b><span>consumption cut</span></div><div><b>553.7 kWh</b><span>saved in simulation</span></div><div><b>2,075,259</b><span>measurements</span></div><div><b>47</b><span>months of data</span></div><div><b>3</b><span>agent actions</span></div></div>
+  </div>
+  
+    <section class="case-body wrap">
+      <div class="side"><span class="mono num">01</span><h3>Context</h3></div>
+      <div class="main">
+        <p>Egyptian electricity is billed in tiers, so crossing into the next tier makes the whole month more expensive. That turns the problem from using less into using it at a different hour, which is a decision an agent can learn.</p></div>
+    </section>
+    <section class="case-body wrap">
+      <div class="side"><span class="mono num">02</span><h3>Approach</h3></div>
+      <div class="main">
+        <ul>
+          <li><b>State.</b> Hour of day plus recent consumption, kept small enough for a table.</li>
+          <li><b>Actions.</b> Reduce, maintain or shift the current load.</li>
+          <li><b>Learning.</b> Tabular Q-learning over the UCI individual household power dataset: 2,075,259 one-minute readings from December 2006 to November 2010.</li>
+          <li><b>Deployment.</b> The trained policy runs on a Raspberry Pi, so the controller is a £40 board rather than a cloud bill.</li>
+        </ul></div>
+    </section>
+    <section class="case-body wrap">
+      <div class="side"><span class="mono num">03</span><h3>Result</h3></div>
+      <div class="main">
+        <p>10.78% lower consumption against the same historical load, 553.7 kWh across the test period, with training curves and a consumption comparison kept in the repository.</p>
+        <p>This is a simulation, not a meter trial: the saving is measured by replaying the same household data through the learned policy, which is the honest way to state it.</p></div>
+    </section>
+  <div class="wrap" style="padding-bottom:clamp(48px,7vw,90px)"></div>
+  <div class="pager wrap">
+      <a class="prev" href="hieroglyph-detection.html"><span class="k">← Previous</span><span class="t">Hieroglyph Detection</span></a>
+      <a class="next" href="abdeen-barber-shop.html"><span class="k">Next →</span><span class="t">Abdeen Barber Shop</span></a>
+    </div>
+</main>
+<footer class="wrap">
+  <div class="foot">
+    <span class="mono">© <span data-year>2026</span> Adham Tamer · Ismailia, Egypt</span>
+    <span class="mono"><span data-clock>--:--</span> local · <a class="to-top" href="#top">Back to top ↑</a></span>
+  </div>
+</footer>
+<script src="site.js" defer></script>
+<script src="scene.js" defer></script>
+</body>
+</html>

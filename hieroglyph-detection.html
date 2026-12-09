@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hieroglyph Detection · Adham Tamer</title>
+<meta name="description" content="Instance segmentation of ancient Egyptian hieroglyphs: 235,436 annotated instances.">
+<link rel="canonical" href="https://engadhamtamer.github.io/adham-portfolio/hieroglyph-detection.html">
+<meta name="theme-color" content="#EFEAE0">
+<meta name="author" content="Adham Tamer">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hieroglyph Detection · Adham Tamer">
+<meta property="og:description" content="Instance segmentation of ancient Egyptian hieroglyphs: 235,436 annotated instances.">
+<meta property="og:url" content="https://engadhamtamer.github.io/adham-portfolio/hieroglyph-detection.html">
+<meta property="og:image" content="https://engadhamtamer.github.io/adham-portfolio/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23131211'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='13' fill='%23EFEAE0' text-anchor='middle'%3EAT%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<script>document.documentElement.className+=" js";</script>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="rail" aria-hidden="true"><span>Adham Tamer · AI engineer · Ismailia, Egypt</span></div>
+<header class="top" id="top">
+  <a class="brand" href="index.html" aria-label="Adham Tamer, home">
+    <span class="brand-mark" aria-hidden="true">AT</span>
+    <span class="brand-name">Adham Tamer</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="index.html#work">Work</a>
+    <a href="index.html#apex">Apex</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#contact" class="hide-sm">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="case-head wrap">
+    <a class="back mono" href="index.html#work">← All work</a>
+    <p class="mono" style="color:var(--accent);margin-bottom:1rem">Project 03 / 08</p>
+    <h1>Hieroglyph Detection</h1>
+    <p class="case-lede">235,436 hieroglyphs outlined out of photographs of temple walls and artefacts.</p>
+    <div class="case-meta">
+      <div><span class="k">Role</span><span class="v">Solo, computer vision</span></div>
+      <div><span class="k">Year</span><span class="v">Nov – Dec 2025</span></div>
+      <div><span class="k">Stack</span><span class="v">Python · YOLOv8n-seg · PyTorch · OpenCV · Tkinter</span></div>
+      <div><span class="k">Links</span><span class="v"><a href="https://github.com/EngAdhamTamer/hieroglyph-detection" target="_blank" rel="noopener">GitHub</a></span></div>
+    </div>
+    <div class="metrics"><div><b>70.9%</b><span>mAP@0.5</span></div><div><b>42.5%</b><span>mAP@0.5:0.95</span></div><div><b>235,436</b><span>instances</span></div><div><b>75%</b><span>F1 at conf 0.398</span></div><div><b>25</b><span>epochs, 640 px</span></div><div><b>8</b><span>batch size</span></div></div>
+  </div>
+  
+    <section class="case-body wrap">
+      <div class="side"><span class="mono num">01</span><h3>Context</h3></div>
+      <div class="main">
+        <p>Egypt's inscriptions are documented by hand, wall by wall. A bounding box around a hieroglyph is not much use to an epigrapher, who needs the outline, so this is a segmentation problem wearing a detection problem's clothes.</p></div>
+    </section>
+    <section class="case-body wrap">
+      <div class="side"><span class="mono num">02</span><h3>Approach</h3></div>
+      <div class="main">
+        <ul>
+          <li><b>Instance segmentation.</b> YOLOv8n-seg rather than a detector, so every sign gets a mask and not a box.</li>
+          <li><b>Preprocessing that mattered more than the model.</b> CLAHE contrast enhancement, non-local means denoising, normalisation and resize. Weathered stone is the real adversary.</li>
+          <li><b>Training.</b> 25 epochs at 640 px, batch 8, SGD at 0.01, on a single GPU.</li>
+          <li><b>Use.</b> A small Tkinter application for inference, with confidence overlays so the output can be checked against the photograph.</li>
+        </ul></div>
+    </section>
+    <section class="case-body wrap">
+      <div class="side"><span class="mono num">03</span><h3>Result</h3></div>
+      <div class="main">
+        <p>70.9% mAP@0.5 and 42.5% mAP@0.5:0.95 on the validation set, with an F1 of 75% at a confidence threshold of 0.398. Recall sits at 62%, which is where the rare signs go missing and where the next round of work would start.</p></div>
+    </section>
+  <div class="wrap" style="padding-bottom:clamp(48px,7vw,90px)"></div>
+  <div class="pager wrap">
+      <a class="prev" href="ai-doctor-friend.html"><span class="k">← Previous</span><span class="t">AI Doctor Friend</span></a>
+      <a class="next" href="smart-home-energy.html"><span class="k">Next →</span><span class="t">Smart Home Energy</span></a>
+    </div>
+</main>
+<footer class="wrap">
+  <div class="foot">
+    <span class="mono">© <span data-year>2026</span> Adham Tamer · Ismailia, Egypt</span>
+    <span class="mono"><span data-clock>--:--</span> local · <a class="to-top" href="#top">Back to top ↑</a></span>
+  </div>
+</footer>
+<script src="site.js" defer></script>
+<script src="scene.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Movie Knowledge Graph · Adham Tamer</title>
+<meta name="description" content="Recommendations built from actor, director and genre relationships in FalkorDB.">
+<link rel="canonical" href="https://engadhamtamer.github.io/adham-portfolio/movie-knowledge-graph.html">
+<meta name="theme-color" content="#EFEAE0">
+<meta name="author" content="Adham Tamer">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Movie Knowledge Graph · Adham Tamer">
+<meta property="og:description" content="Recommendations built from actor, director and genre relationships in FalkorDB.">
+<meta property="og:url" content="https://engadhamtamer.github.io/adham-portfolio/movie-knowledge-graph.html">
+<meta property="og:image" content="https://engadhamtamer.github.io/adham-portfolio/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23131211'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='13' fill='%23EFEAE0' text-anchor='middle'%3EAT%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<script>document.documentElement.className+=" js";</script>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="rail" aria-hidden="true"><span>Adham Tamer · AI engineer · Ismailia, Egypt</span></div>
+<header class="top" id="top">
+  <a class="brand" href="index.html" aria-label="Adham Tamer, home">
+    <span class="brand-mark" aria-hidden="true">AT</span>
+    <span class="brand-name">Adham Tamer</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="index.html#work">Work</a>
+    <a href="index.html#apex">Apex</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#contact" class="hide-sm">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="case-head wrap">
+    <a class="back mono" href="index.html#work">← All work</a>
+    <p class="mono" style="color:var(--accent);margin-bottom:1rem">Project 06 / 08</p>
+    <h1>Movie Knowledge Graph</h1>
+    <p class="case-lede">Recommendations from relationships, not from a similarity score.</p>
+    <div class="case-meta">
+      <div><span class="k">Role</span><span class="v">Solo, NLP and graph databases</span></div>
+      <div><span class="k">Year</span><span class="v">2025</span></div>
+      <div><span class="k">Stack</span><span class="v">Python · FalkorDB · spaCy · Streamlit · Docker · TMDb API</span></div>
+      <div><span class="k">Links</span><span class="v"><a href="https://github.com/EngAdhamTamer/movie-knowledge-graph" target="_blank" rel="noopener">GitHub</a></span></div>
+    </div>
+    <div class="metrics"><div><b>5</b><span>strategies</span></div><div><b>Graph</b><span>native queries</span></div><div><b>spaCy</b><span>plot extraction</span></div><div><b>Streamlit</b><span>interface</span></div></div>
+  </div>
+  
+    <section class="case-body wrap">
+      <div class="side"><span class="mono num">01</span><h3>Context</h3></div>
+      <div class="main">
+        <p>A recommender that only knows "people who watched this also watched that" cannot answer "who connects these two actors", and that is usually the question worth answering.</p></div>
+    </section>
+    <section class="case-body wrap">
+      <div class="side"><span class="mono num">02</span><h3>Approach</h3></div>
+      <div class="main">
+        <ul>
+          <li><b>Graph first.</b> Films, people, genres and ratings modelled in FalkorDB, so a recommendation is a traversal rather than a scoring function.</li>
+          <li><b>Text.</b> spaCy pulls entities and themes out of plot summaries and attaches them to the film node.</li>
+          <li><b>Five ways in.</b> Shared attributes, genre with a rating floor, an actor's or director's filmography, actor collaborations, and degrees of separation between two people.</li>
+          <li><b>Interface.</b> Streamlit, with interactive network views, running from a single Docker compose file.</li>
+        </ul></div>
+    </section>
+    <section class="case-body wrap">
+      <div class="side"><span class="mono num">03</span><h3>Result</h3></div>
+      <div class="main">
+        <p>A working local application: load the graph, ask for a film, and walk outward through the people and genres attached to it. The queries are the product here, which is why the repo keeps them readable rather than hidden behind an ORM.</p></div>
+    </section>
+  <div class="wrap" style="padding-bottom:clamp(48px,7vw,90px)"></div>
+  <div class="pager wrap">
+      <a class="prev" href="abdeen-barber-shop.html"><span class="k">← Previous</span><span class="t">Abdeen Barber Shop</span></a>
+      <a class="next" href="wordnet-falkordb.html"><span class="k">Next →</span><span class="t">WordNet → FalkorDB</span></a>
+    </div>
+</main>
+<footer class="wrap">
+  <div class="foot">
+    <span class="mono">© <span data-year>2026</span> Adham Tamer · Ismailia, Egypt</span>
+    <span class="mono"><span data-clock>--:--</span> local · <a class="to-top" href="#top">Back to top ↑</a></span>
+  </div>
+</footer>
+<script src="site.js" defer></script>
+<script src="scene.js" defer></script>
+</body>
+</html>

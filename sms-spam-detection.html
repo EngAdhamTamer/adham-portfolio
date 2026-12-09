@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMS Spam Detection · Adham Tamer</title>
+<meta name="description" content="98.5% accuracy from TF-IDF plus hand-built linguistic features and XGBoost.">
+<link rel="canonical" href="https://engadhamtamer.github.io/adham-portfolio/sms-spam-detection.html">
+<meta name="theme-color" content="#EFEAE0">
+<meta name="author" content="Adham Tamer">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SMS Spam Detection · Adham Tamer">
+<meta property="og:description" content="98.5% accuracy from TF-IDF plus hand-built linguistic features and XGBoost.">
+<meta property="og:url" content="https://engadhamtamer.github.io/adham-portfolio/sms-spam-detection.html">
+<meta property="og:image" content="https://engadhamtamer.github.io/adham-portfolio/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23131211'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='13' fill='%23EFEAE0' text-anchor='middle'%3EAT%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<script>document.documentElement.className+=" js";</script>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="rail" aria-hidden="true"><span>Adham Tamer · AI engineer · Ismailia, Egypt</span></div>
+<header class="top" id="top">
+  <a class="brand" href="index.html" aria-label="Adham Tamer, home">
+    <span class="brand-mark" aria-hidden="true">AT</span>
+    <span class="brand-name">Adham Tamer</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="index.html#work">Work</a>
+    <a href="index.html#apex">Apex</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#contact" class="hide-sm">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="case-head wrap">
+    <a class="back mono" href="index.html#work">← All work</a>
+    <p class="mono" style="color:var(--accent);margin-bottom:1rem">Project 08 / 08</p>
+    <h1>SMS Spam Detection</h1>
+    <p class="case-lede">98.5% accuracy on spam, with half the signal built by hand.</p>
+    <div class="case-meta">
+      <div><span class="k">Role</span><span class="v">Team of six, NLP coursework</span></div>
+      <div><span class="k">Year</span><span class="v">Apr – May 2025</span></div>
+      <div><span class="k">Stack</span><span class="v">Python · scikit-learn · XGBoost · NLTK · TF-IDF</span></div>
+      <div><span class="k">Links</span><span class="v"><a href="https://github.com/EngAdhamTamer/SMS-Spam-Detection" target="_blank" rel="noopener">GitHub</a></span></div>
+    </div>
+    <div class="metrics"><div><b>98.5%</b><span>accuracy</span></div><div><b>97.8%</b><span>precision</span></div><div><b>90.6%</b><span>recall</span></div><div><b>99.1%</b><span>AUC</span></div></div>
+  </div>
+  
+    <section class="case-body wrap">
+      <div class="side"><span class="mono num">01</span><h3>Context</h3></div>
+      <div class="main">
+        <p>Rule-based filters lose to a spammer who changes one character. A classifier learns the pattern instead of the spelling.</p></div>
+    </section>
+    <section class="case-body wrap">
+      <div class="side"><span class="mono num">02</span><h3>Approach</h3></div>
+      <div class="main">
+        <p>We combined three signals: TF-IDF over the message text with dimensionality reduction, handcrafted linguistic features such as digit runs, currency symbols, casing and length, and an XGBoost classifier on top. NLTK handled tokenisation and stopwords.</p></div>
+    </section>
+    <section class="case-body wrap">
+      <div class="side"><span class="mono num">03</span><h3>Result</h3></div>
+      <div class="main">
+        <p>98.5% accuracy, 97.8% precision, 90.6% recall and 99.1% AUC on the held-out split, from a model small enough to run in a request. The confusion matrix was 963 true ham, 3 false spam, 14 missed spam and 135 caught spam.</p></div>
+    </section>
+  <div class="wrap" style="padding-bottom:clamp(48px,7vw,90px)"></div>
+  <div class="pager wrap">
+      <a class="prev" href="wordnet-falkordb.html"><span class="k">← Previous</span><span class="t">WordNet → FalkorDB</span></a>
+      <a class="next" href="fire-edge.html"><span class="k">Next →</span><span class="t">FIRE-EDGE</span></a>
+    </div>
+</main>
+<footer class="wrap">
+  <div class="foot">
+    <span class="mono">© <span data-year>2026</span> Adham Tamer · Ismailia, Egypt</span>
+    <span class="mono"><span data-clock>--:--</span> local · <a class="to-top" href="#top">Back to top ↑</a></span>
+  </div>
+</footer>
+<script src="site.js" defer></script>
+<script src="scene.js" defer></script>
+</body>
+</html>

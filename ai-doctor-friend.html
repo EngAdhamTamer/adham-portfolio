@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Doctor Friend · Adham Tamer</title>
+<meta name="description" content="Clinical decision support for Egyptian-dialect consultations. First place, CU-AI NEXUS 2026.">
+<link rel="canonical" href="https://engadhamtamer.github.io/adham-portfolio/ai-doctor-friend.html">
+<meta name="theme-color" content="#EFEAE0">
+<meta name="author" content="Adham Tamer">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Doctor Friend · Adham Tamer">
+<meta property="og:description" content="Clinical decision support for Egyptian-dialect consultations. First place, CU-AI NEXUS 2026.">
+<meta property="og:url" content="https://engadhamtamer.github.io/adham-portfolio/ai-doctor-friend.html">
+<meta property="og:image" content="https://engadhamtamer.github.io/adham-portfolio/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23131211'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='13' fill='%23EFEAE0' text-anchor='middle'%3EAT%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<script>document.documentElement.className+=" js";</script>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="rail" aria-hidden="true"><span>Adham Tamer · AI engineer · Ismailia, Egypt</span></div>
+<header class="top" id="top">
+  <a class="brand" href="index.html" aria-label="Adham Tamer, home">
+    <span class="brand-mark" aria-hidden="true">AT</span>
+    <span class="brand-name">Adham Tamer</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="index.html#work">Work</a>
+    <a href="index.html#apex">Apex</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#contact" class="hide-sm">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="case-head wrap">
+    <a class="back mono" href="index.html#work">← All work</a>
+    <p class="mono" style="color:var(--accent);margin-bottom:1rem">Project 02 / 08</p>
+    <h1>AI Doctor Friend</h1>
+    <p class="case-lede">A clinical co-pilot that follows an Egyptian-dialect consultation, writes the record and checks the prescription, while the doctor keeps the decision.</p>
+    <div class="case-meta">
+      <div><span class="k">Role</span><span class="v">AI engineering developer, Dengineers (seven-person team)</span></div>
+      <div><span class="k">Year</span><span class="v">2026</span></div>
+      <div><span class="k">Stack</span><span class="v">React 19 · FastAPI · Gemma 4 31B · Ollama · faster-whisper · Three.js · Docker</span></div>
+      <div><span class="k">Links</span><span class="v">Code private</span></div>
+    </div>
+    <div class="metrics"><div><b>1st</b><span>place, CU-AI NEXUS 2026</span></div><div><b>EGP 100,000</b><span>team prize</span></div><div><b>5</b><span>clinical portals</span></div><div><b>42</b><span>avatar blendshapes</span></div><div><b>2</b><span>safety engines, shadow mode</span></div><div><b>78</b><span>commits</span></div></div>
+  </div>
+  
+    <section class="case-body wrap">
+      <div class="side"><span class="mono num">01</span><h3>Context</h3></div>
+      <div class="main">
+        <p>An Egyptian clinic runs on a conversation: part English medical vocabulary, part Egyptian Arabic, spoken fast, in a room with the next patient already waiting. The note gets written afterwards, from memory, and the prescription gets checked against whatever the doctor remembers of the patient's other medication.</p>
+        <p>AI Doctor Ninu was built for that room rather than for a clean dictation demo. It has to hear the dialect, keep the record as the visit happens, and catch the interaction nobody has time to look up.</p></div>
+    </section>
+    <section class="case-body wrap">
+      <div class="side"><span class="mono num">02</span><h3>What it does</h3></div>
+      <div class="main">
+        <p>Five working portals, not five prototypes:</p>
+        <ul>
+          <li><b>Live consultation.</b> Continuous Egyptian Arabic speech recognition with doctor and patient separated, suggested follow-up questions that never repeat one already asked, live SOAP notes and a differential diagnosis with calibrated probabilities.</li>
+          <li><b>Report templates.</b> A clinic's own .docx, .pdf or .html template is uploaded once, and the visit fills its placeholders into a certified A4 print layout.</li>
+          <li><b>3D triage avatar.</b> A WebGL doctor with 42 blendshapes and sub-frame lip sync, speaking Egyptian Arabic, asking adaptive triage questions until the urgency is clear.</li>
+          <li><b>Longitudinal EHR.</b> Patient dossiers, LOINC-coded labs, an imaging viewer, trend charts against reference corridors, and electronic prescriptions.</li>
+          <li><b>Governance.</b> Role-based access, audit logs and a switchboard for the AI features per clinician.</li>
+        </ul></div>
+    </section>
+    <section class="case-body wrap">
+      <div class="side"><span class="mono num">03</span><h3>The safety engine</h3></div>
+      <div class="main">
+        <p>Prescriptions are checked twice. A deterministic rule engine screens known drug interactions and contraindications; an LLM engine reasons about the cases rules miss, hepatic and renal dosing, polypharmacy, drug-condition combinations. Both run at once in shadow mode, their disagreements logged, and a single environment variable decides which one serves. That is a rollback that takes seconds, not a redeploy.</p>
+        <p>Before either engine speaks, an anti-hallucination validator drops any alert that cites a drug the patient is not actually taking. A safety warning about a medication that is not in the record is worse than no warning: it teaches the doctor to ignore the panel.</p></div>
+    </section>
+    <section class="case-body wrap">
+      <div class="side"><span class="mono num">04</span><h3>My part</h3></div>
+      <div class="main">
+        <p>I worked as an AI engineering developer across the frontend, the backend and the models: features, bug fixes, and the builds on GitHub that supported the team's deployments on Azure and AWS.</p>
+        <p>The repository is private (AI Doctor Ninu, after New Ismailia National University). What is public is the result.</p></div>
+    </section>
+    <section class="case-body wrap">
+      <div class="side"><span class="mono num">05</span><h3>Result</h3></div>
+      <div class="main">
+        <p>First place at CU-AI NEXUS 2026, Cairo University, with a seven-person team from different universities and an EGP 100,000 team prize. The event drew 1,033 students on 217 teams from 36 universities, judged by 40 experts.</p></div>
+    </section>
+  <div class="wrap" style="padding-bottom:clamp(48px,7vw,90px)"></div>
+  <div class="pager wrap">
+      <a class="prev" href="fire-edge.html"><span class="k">← Previous</span><span class="t">FIRE-EDGE</span></a>
+      <a class="next" href="hieroglyph-detection.html"><span class="k">Next →</span><span class="t">Hieroglyph Detection</span></a>
+    </div>
+</main>
+<footer class="wrap">
+  <div class="foot">
+    <span class="mono">© <span data-year>2026</span> Adham Tamer · Ismailia, Egypt</span>
+    <span class="mono"><span data-clock>--:--</span> local · <a class="to-top" href="#top">Back to top ↑</a></span>
+  </div>
+</footer>
+<script src="site.js" defer></script>
+<script src="scene.js" defer></script>
+</body>
+</html>
