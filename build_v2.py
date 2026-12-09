@@ -450,6 +450,20 @@ def main():
     open(os.path.join(HERE, ".nojekyll"), "w").write("")
     print(f"wrote {len(pages)} pages")
 
+    # --- cache-busting: stamp a content hash onto every asset reference ---
+    import hashlib, glob, re
+    def _ver(p):
+        return hashlib.sha256(open(p, "rb").read()).hexdigest()[:8]
+    assets = {p: _ver(p) for p in ("v2.css", "space.js", "v2.js") if os.path.exists(p)}
+    for f in sorted(glob.glob("*.html")):
+        src = open(f, encoding="utf-8").read()
+        out = src
+        for a, h in assets.items():
+            out = re.sub(r'(href|src)="%s"' % re.escape(a), r'\1="%s?v=%s"' % (a, h), out)
+        if out != src:
+            open(f, "w", encoding="utf-8").write(out)
+    print("asset versions", assets)
+
 
 if __name__ == "__main__":
     main()
