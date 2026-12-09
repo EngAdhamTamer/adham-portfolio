@@ -268,8 +268,10 @@ def featured():
 def build_home():
     projects = "".join(project_li(p) for p in PROJECTS if p["slug"] != "ai-doctor-friend")
     certs = "".join(
-        f'<li><span class="c">{n}</span><span class="h">{h}</span><span class="d mono">{d}</span></li>'
-        for n, h, d in CERT_ROWS)
+        f'<li class="certs-grp mono">{g}</li>' + "".join(
+            f'<li><span class="c">{n}</span><span class="h">{h}</span><span class="d mono">{d}</span></li>'
+            for n, h, d in rows)
+        for g, rows in CERT_ROWS)
     stack = "".join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in STACK)
     timeline = "".join(
         f'<li><span class="t mono">{w}</span><span class="r">{r}</span><span class="p">{pl}</span></li>'
@@ -303,10 +305,10 @@ def build_home():
     <div class="station-head">
       <span class="num mono">01</span>
       <h2>Selected work</h2>
-      <p class="station-note mono">Eight systems. Each one runs somewhere real.</p>
+      <p class="station-note mono">Nine systems. Each one runs somewhere real.</p>
     </div>
     {featured()}
-    <p class="rest-lab mono">Seven more</p>
+    <p class="rest-lab mono">Eight more</p>
     <ul class="projects">{projects}</ul>
   </section>
 
@@ -393,7 +395,7 @@ def build_case(p, prev, nxt):
   <article class="case">
     <header class="case-head">
       <a class="back mono" href="index.html#work" data-magnet>← All work</a>
-      <p class="case-kicker mono">Project {p['n']} / 08</p>
+      <p class="case-kicker mono">Project {p['n']} / {len(PROJECTS):02d}</p>
       <h1 class="display case-title" data-split>{p['title']}</h1>
       <p class="case-lede">{p['tagline']}</p>
       <div class="case-meta">

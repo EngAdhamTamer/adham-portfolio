@@ -471,3 +471,7 @@ html.leaving{opacity:0;transition:opacity .18s ease-in}
   .about-portrait img{display:block;width:min(74vw,300px);height:auto;
     border:1px solid rgba(239,234,224,.18);background:#0B0A09}
 }
+
+.certs .certs-grp{grid-column:1/-1;display:block;color:var(--accent);font-size:.6rem;letter-spacing:.16em;
+  text-transform:uppercase;padding:.9rem 0 .35rem;border-bottom:0}
+.certs li.certs-grp:first-child{padding-top:0}

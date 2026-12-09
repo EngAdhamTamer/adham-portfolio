@@ -81,7 +81,9 @@ PROJECTS = [
         <p>I worked as an AI engineering developer across the frontend, the backend and the models: features, bug fixes, and the builds on GitHub that supported the team's deployments on Azure and AWS.</p>
         <p>The repository is private (AI Doctor Ninu, after New Ismailia National University). What is public is the result.</p>"""),
       ("05", "Result", """
-        <p>First place at CU-AI NEXUS 2026, Cairo University, with a seven-person team from different universities and an EGP 100,000 team prize. The event drew 1,033 students on 217 teams from 36 universities, judged by 40 experts.</p>"""),
+        <p>First place at CU-AI NEXUS 2026, Cairo University, with a seven-person team from different universities and an EGP 100,000 team prize. The event drew 1,033 students on 217 teams from 36 universities, judged by 40 experts.</p>
+        <p>The win was covered on Egyptian television: Channel Four, Al-Qanat Al-Rabea, ran a report on the team and the prize on its Al-Qanal Al-Youm programme.</p>
+        <p>Prof. Adel Hassan, President of New Ismailia National University, honoured the team for the first place and the EGP 100,000 prize, together with Prof. Osama Nassar, Dean of the Faculty of Engineering.</p>"""),
     ],
     pipe=[("01", "Listen", "Chrome Web Speech API in ar-EG, plus faster-whisper-medium with speaker diarization"),
           ("02", "Understand", "Gemma 4 31B on hosted inference, or gemma4:e4b locally through Ollama"),
@@ -237,7 +239,43 @@ PROJECTS = [
           ("04", "Query", "FalkorDB + browser UI")],
   ),
   dict(
-    slug="sms-spam-detection", n="08", title="SMS Spam Detection",
+    slug="falkormg", n="08", title="FalkorMG",
+    short="Metagraph operations on a graph database, plus the app that loads DOLCE, OntoWordNet and the full WordNet into it.",
+    metric="1.6M", metric_label="WordNet nodes",
+    tagline="Metagraphs kept in a graph database instead of in memory, with an app that loads three ontologies and finds metapaths between them.",
+    role="Library, API and UI",
+    year="Mar 2026",
+    stack="Python · FalkorDB · FastAPI · React · Cytoscape.js · spaCy",
+    links=[("GitHub · library", GH + "/falkorMG"), ("GitHub · app", GH + "/falkorMG-UI")],
+    metrics=[("1,626,547", "WordNet nodes"), ("3,854,624", "WordNet edges"),
+             ("93 / 272", "DOLCE classes / edges"), ("162", "OntoWordNet edges")],
+    sections=[
+      ("01", "Context", """
+        <p>A metagraph is a graph whose edges carry graphs of their own: a way to model conditional, context-dependent relationships that a plain node-and-edge store flattens. The usual implementations hold the whole structure in memory, which is fine for a textbook example and awkward as soon as the backing graph is an ontology with millions of nodes.</p>"""),
+      ("02", "The library", """
+        <p>FalkorMG re-implements mgtoolkit's metagraph API against FalkorDB, so the structure lives in the database instead of in a Python object. That is the honest description: it replicates an existing library's interface on a different backend, it does not invent new graph theory.</p>
+        <ul>
+          <li><b>Metagraph.</b> Edge and node access, adjacency and closure matrices, metapaths, projection, inverse, cut sets, bridges, minimal cut sets, dominance and equivalence.</li>
+          <li><b>Conditional metagraph.</b> Context and connectivity on top of that: connected, fully connected, redundantly connected, non-redundant, conflicts and redundancies.</li>
+          <li><b>Validation.</b> A script runs every operation against known-correct values and prints a PASS or FAIL line for each, so a refactor that breaks the algebra fails loudly instead of quietly.</li>
+        </ul>"""),
+      ("03", "The app", """
+        <p>falkorMG-UI puts the library behind a FastAPI service and a React front end built on Cytoscape, then loads real ontologies into FalkorDB: DOLCE at 93 classes and 272 edges, OntoWordNet at 162 edges, and the full WordNet at 1,626,547 nodes and 3,854,624 edges.</p>
+        <ul>
+          <li><b>The canvas.</b> Several graphs at once, each in its own colour, a node sidebar grouped by edge label, metapath finding between graphs, adjacency and closure matrices.</li>
+          <li><b>The small things.</b> Right-click to hide, double-click to expand, undo and redo, inline renaming, and saved state in localStorage, so a session survives a refresh.</li>
+          <li><b>The language panel.</b> spaCy's en_core_web_sm over tokens and parts of speech, lemmas, named entities and sentences. This is not an LLM system: language is turned into a DocGraph checked against DOLCE, WordNet and FrameNet.</li>
+        </ul>"""),
+      ("04", "Result", """
+        <p>The library and the app run against the same FalkorDB instance, so a metagraph built from the WordNet load is the same object the validation suite checks. The full 1.6 million node WordNet sits in one database, and metapaths can be found across it and the two smaller ontologies.</p>"""),
+    ],
+    pipe=[("01", "Load", "OWL and RDF into FalkorDB"),
+          ("02", "Model", "Metagraph and conditional metagraph"),
+          ("03", "Explore", "Metapaths, adjacency, closure"),
+          ("04", "Check", "Every operation against known values")],
+  ),
+  dict(
+    slug="sms-spam-detection", n="09", title="SMS Spam Detection",
     short="98.5% accuracy from TF-IDF plus hand-built linguistic features and XGBoost.",
     metric="98.5%", metric_label="test accuracy",
     tagline="98.5% accuracy on spam, with half the signal built by hand.",
@@ -262,18 +300,25 @@ PROJECTS = [
 ]
 
 CERT_ROWS = [
-  ("Cloud Architect summer training, NTI", "120 h, 93%", "Jul 2025"),
-  ("Data analytics and BI, ITI", "162 h", "2026"),
-  ("Generative AI, NVIDIA DLI", "", "2025"),
-  ("Building RAG agents with LLMs, NVIDIA DLI", "", "2025"),
-  ("LLM applications with prompt engineering, NVIDIA DLI", "", "2025"),
-  ("Getting started with deep learning, NVIDIA DLI", "", "2025"),
-  ("AI for all: basics to GenAI practice, NVIDIA DLI", "", "2025"),
-  ("AI Practitioner, AWS via Manara", "", "Oct 2025"),
-  ("Introduction to cloud computing, AWS via Manara", "", "2025"),
-  ("Machine learning, Syndicate of Engineers", "60 h", "Oct 2024"),
-  ("Fundraising and sponsorship diploma, AAST", "", "Dec 2025"),
-  ("ITIDA gigs freelancing programme", "", "Feb 2026"),
+  ("NVIDIA Deep Learning Institute", [
+    ("Generative AI", "", "Dec 2025"),
+    ("Building RAG agents with LLMs", "", "Dec 2025"),
+    ("LLM applications with prompt engineering", "", "Jan 2025"),
+    ("AI for all: basics to GenAI practice", "", "Nov 2025"),
+    ("Getting started with deep learning", "", "Sep 2025"),
+  ]),
+  ("Cloud and infrastructure", [
+    ("Cloud Architect summer training, NTI", "120 h, 93%", "Jul 2025"),
+    ("AI Practitioner, AWS via Manara", "", "Oct 2025"),
+    ("Introduction to cloud computing, AWS via Manara", "", "Oct 2025"),
+  ]),
+  ("Programmes and professional", [
+    ("ITIDA gigs freelancing programme", "", "Feb 2026"),
+    ("Fundraising and sponsorship diploma, AAST", "", "Dec 2025"),
+    ("Data analytics and BI, ITI", "162 h", "2026"),
+    ("Machine learning, Syndicate of Engineers", "60 h", "Oct 2024"),
+    ("Python programming basics, MaharaTech", "", ""),
+  ]),
 ]
 
 STACK = [
@@ -385,7 +430,7 @@ def build_home():
     sectors = "".join(f"<span>{s}</span>" for s in
         ["Construction", "Transport", "Trading", "Warehousing", "Accounting", "Manufacturing", "Retail", "Healthcare"])
     stack = "".join(f'<div><h4>{t}</h4><p>{v}</p></div>' for t, v in STACK)
-    certs = "".join(f'<li><b>{n}</b><span>{y}</span></li>' for n, _, y in CERT_ROWS)
+    certs = "".join(f'<li><b>{n}</b><span>{d}</span></li>' for _, rows in CERT_ROWS for n, _, d in rows)
     tl = "".join(f'<div class="tl-row"><span class="when">{w}</span><div><h4>{t}</h4><p class="where">{p}</p></div></div>' for w, t, p in TIMELINE)
 
     return head(
@@ -457,7 +502,7 @@ def build_home():
     <div class="sec-head">
       <div><span class="mono num">02</span><span class="mono label">Selected work</span></div>
       <div>
-        <h2>Eight systems, built to run outside a notebook.</h2>
+        <h2>Nine systems, built to run outside a notebook.</h2>
         <p>Each one had a constraint that made it hard: no cloud, no GPS, no labelled data, or a client waiting on a live demo. Open any of them for the engineering.</p>
       </div>
     </div>
