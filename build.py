@@ -334,7 +334,7 @@ STACK = [
 ]
 
 TIMELINE = [
-  ("Mar 2026 – now", "AI engineering intern, Yashfii", "Ismailia, Egypt"),
+  ("Mar 2026 – now", "AI engineering intern, Yashfii", "Remote"),
   ("Jun 2026 – now", "Co-founder and CTO, Apex Group", "Ismailia, Egypt"),
   ("Dec 2025", "Freelance full-stack developer", "Remote"),
   ("Nov 2025 – Dec 2025", "Computer vision and RL projects", "New Ismailia National University"),
