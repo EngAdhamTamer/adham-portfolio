@@ -19,7 +19,7 @@
   --mx:0; --my:0;    /* pointer, -1..1 */
 }
 *,*::before,*::after{box-sizing:border-box}
-html{background:var(--ink);-webkit-text-size-adjust:100%}
+html{background:var(--ink);-webkit-text-size-adjust:100%;overflow-x:clip}
 body{
   margin:0;background:var(--ink);color:var(--paper);
   font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
@@ -260,7 +260,7 @@ em{font-style:normal;color:var(--accent)}
 /* ---------- stations ---------- */
 .station{max-width:var(--max);margin:0 auto;padding:clamp(56px,min(14vh,8vw),170px) var(--pad);position:relative;isolation:isolate;scroll-margin-top:76px}
 .station::before{
-  content:"";position:absolute;inset:-10% -30% -10% -60%;z-index:-1;pointer-events:none;
+  content:"";position:absolute;inset:-10% 0 -10% -60%;z-index:-1;pointer-events:none;
   background:
     radial-gradient(70% 60% at 22% 42%, rgba(11,10,9,.93) 0%, rgba(11,10,9,.78) 42%, rgba(11,10,9,0) 78%),
     linear-gradient(90deg, rgba(11,10,9,.86) 0%, rgba(11,10,9,.5) 42%, rgba(11,10,9,0) 72%);
