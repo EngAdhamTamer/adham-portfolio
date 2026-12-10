@@ -157,8 +157,11 @@ def topnav():
     return f"""<header class="top" id="top">
   <a class="brand" href="index.html" aria-label="Adham Tamer, home"><i class="mark"></i><span>Adham Tamer</span></a>
   <nav>{links}</nav>
-  <button class="cmd" type="button" aria-label="Open command palette" data-palette-open><span>Jump to</span><kbd>⌘K</kbd></button>
-  <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-menu-open><span class="mb-ico" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  <div class="top-end">
+    <a class="hello" href="{LI}" target="_blank" rel="noopener" aria-label="Say hello to Adham on LinkedIn, opens in a new tab" data-magnet><i class="hello-dot" aria-hidden="true"></i>Say hello<span class="hello-arrow" aria-hidden="true">↗</span></a>
+    <button class="cmd" type="button" aria-label="Open command palette" data-palette-open><span>Jump to</span><kbd>⌘K</kbd></button>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-menu-open><span class="mb-ico" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  </div>
 </header>"""
 
 
@@ -176,6 +179,7 @@ def palette():
   <form method="dialog" class="palette-head"><input type="search" id="palette-input" placeholder="Jump to a project, a section, an email…" autocomplete="off" spellcheck="false"><kbd>esc</kbd></form>
   <ul class="palette-list" id="palette-list">{items}{secs}
     <li><a href="mailto:{EMAIL}" data-kind="link"><span class="n">·</span><span class="t">Email Adham</span><span class="m">{EMAIL}</span></a></li>
+    <li><a href="{LI}" target="_blank" rel="noopener" data-kind="link"><span class="n">·</span><span class="t">Say hello on LinkedIn</span><span class="m">in/adhamtamer</span></a></li>
     <li><a href="{GH}" target="_blank" rel="noopener" data-kind="link"><span class="n">·</span><span class="t">GitHub</span><span class="m">EngAdhamTamer</span></a></li>
   </ul>
   <p class="palette-foot"><span>↑↓ to move</span><span>↵ to open</span><span>esc to close</span></p>
@@ -203,6 +207,7 @@ def menu():
     <div class="menu-foot mono">
       <a href="mailto:{EMAIL}">{EMAIL}</a>
       <a href="tel:{PHONE_HREF}">{PHONE_DISPLAY}</a>
+      <a href="{LI}" target="_blank" rel="noopener">LinkedIn ↗</a>
     </div>
   </div>
 </dialog>"""
@@ -365,6 +370,8 @@ def build_home():
   <section class="station contact" id="contact" data-station="5">
     <p class="num mono">05</p>
     <h2 class="contact-big">The work is the argument.<br>The rest is a conversation.</h2>
+    <p class="contact-kick mono">Start a conversation</p>
+    <a class="contact-li" href="{LI}" target="_blank" rel="noopener" data-magnet data-cursor="open">LinkedIn<span class="ca" aria-hidden="true">↗</span></a>
     <a class="contact-mail" href="mailto:{EMAIL}" data-magnet data-cursor="mail">{EMAIL}</a>
     <p class="contact-fine mono">{PHONE_DISPLAY} · Ismailia, Egypt · <span data-clock>--:--</span> local</p>
   </section>
