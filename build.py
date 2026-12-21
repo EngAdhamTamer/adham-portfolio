@@ -9,7 +9,15 @@ PHONE_DISPLAY = "+20 109 827 7469"
 PHONE_HREF = "+201098277469"
 GH = "https://github.com/EngAdhamTamer"
 LI = "https://linkedin.com/in/adhamtamer"
+IG = "https://www.instagram.com/adham_tamer_/"
+YT = "https://www.youtube.com/@OneMinuteHekaya"
 APEX = "https://apexerp.dev"
+
+# Canonical title, kept verbatim. This line and the four profile URLs above are
+# the only places identity strings live: every page, every JSON-LD block and the
+# footer derive from them, so switching host or rewording the title is one edit.
+TITLE = ("AI Engineer | Machine Learning & Computer Vision | Building Real-World AI Systems "
+         "| Python · PyTorch · Deep Learning")
 
 # ---------------------------------------------------------------- content
 PROJECTS = [
@@ -340,7 +348,7 @@ TIMELINE = [
   ("Nov 2025 – Dec 2025", "Computer vision and RL projects", "New Ismailia National University"),
   ("Apr 2025 – May 2025", "AI engineering researcher and developer, intern", "New Ismailia National University"),
   ("Nov 2023 – Oct 2025", "Head of business development, Rally Society", "NINU branch, Ismailia"),
-  ("Oct 2022 – May 2027", "BEng Electrical Engineering, AI program", "New Ismailia National University"),
+  ("Oct 2022 – May 2027", "Engineer's degree in Artificial Intelligence", "New Ismailia National University"),
 ]
 
 # ---------------------------------------------------------------- helpers
@@ -450,7 +458,7 @@ def build_home():
     <div class="hero-grid">
       <div>
         <p class="lede">I build machine learning systems that have to work outside a notebook: detection on a Jetson inside a burning building, an agent that moves a kilowatt hour, <em>ERP that runs a warehouse</em>.</p>
-        <p style="max-width:44ch;color:var(--ink-70);margin-bottom:2rem">Co-founder and CTO at Apex Group. Finishing a BEng in Electrical Engineering (AI) in May 2027.</p>
+        <p style="max-width:44ch;color:var(--ink-70);margin-bottom:2rem">Co-founder and CTO at Apex Group. Reading for an Engineer's degree in Artificial Intelligence, 2022 to 2027.</p>
         <div class="hero-actions">
           <a class="btn fill" href="#work">See the work {arrow()}</a>
           <a class="btn" href="mailto:{EMAIL}">Email me</a>
@@ -458,7 +466,7 @@ def build_home():
         <dl class="facts mono">
           <div><dt class="label">Now</dt><dd>Co-founder and CTO, Apex Group</dd></div>
           <div><dt class="label">Focus</dt><dd>Edge AI · vision · business systems</dd></div>
-          <div><dt class="label">Studying</dt><dd>BEng Electrical Engineering (AI), 2027</dd></div>
+          <div><dt class="label">Studying</dt><dd>Engineer's degree in Artificial Intelligence, 2022–2027</dd></div>
           <div><dt class="label">Local time</dt><dd><span data-clock>--:--</span></dd></div>
         </dl>
       </div>

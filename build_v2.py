@@ -6,7 +6,7 @@ imported here so every fact keeps one source. This script writes every .html pag
 sitemap.xml, robots.txt and .nojekyll into this folder. The one line to change when the
 domain switches is ORIGIN below; canonical tags, Open Graph and Twitter URLs, the sitemap
 and the robots file all derive from it. Internal links stay relative."""
-import os, sys, json, datetime, importlib.util
+import os, sys, json, html, datetime, importlib.util
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("v1build", os.path.join(HERE, "build.py"))
@@ -31,7 +31,10 @@ PHONE_DISPLAY = v1.PHONE_DISPLAY
 PHONE_HREF = v1.PHONE_HREF
 GH = v1.GH
 LI = v1.LI
+IG = v1.IG
+YT = v1.YT
 APEX = v1.APEX
+TITLE = v1.TITLE
 
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
            "%3Crect width='32' height='32' fill='%230B0A09'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23FF5A1F'/%3E%3C/svg%3E")
@@ -91,16 +94,17 @@ def ld_person():
         "name": "Adham Tamer",
         "givenName": "Adham",
         "familyName": "Tamer",
-        "jobTitle": "AI engineer",
-        "description": "AI engineer building machine learning systems that run outside a notebook: edge AI, computer vision and the ERP systems behind real businesses.",
+        "jobTitle": TITLE,
+        "description": "AI engineering student and Co-Founder and CTO at Apex Group, building machine learning systems that run outside a notebook: edge AI, computer vision and the ERP systems behind real businesses.",
         "url": url(),
         "image": url("adham-900.jpg"),
         "email": "mailto:" + EMAIL,
         "worksFor": {"@type": "Organization", "name": "Apex Group", "url": APEX},
         "alumniOf": {"@type": "CollegeOrUniversity", "name": "New Ismailia National University"},
         "address": {"@type": "PostalAddress", "addressLocality": "Ismailia", "addressCountry": "EG"},
-        "sameAs": [GH, LI],
-        "knowsAbout": ["Edge AI", "Computer vision", "Sensor fusion", "Robotics (ROS)",
+        "sameAs": [LI, GH, IG, YT],
+        "knowsAbout": ["Edge AI", "Computer vision", "Instance segmentation", "Sensor fusion",
+                       "Reinforcement learning", "Robotics (ROS)",
                        "Retrieval-augmented generation", "Knowledge graphs", "ERP systems"],
         "award": "First place, CU-AI NEXUS 2026, Cairo University",
     }
@@ -222,6 +226,8 @@ def foot():
       <a href="tel:{PHONE_HREF}" data-magnet>{PHONE_DISPLAY}</a>
       <a href="{GH}" target="_blank" rel="noopener" data-magnet>GitHub</a>
       <a href="{LI}" target="_blank" rel="noopener" data-magnet>LinkedIn</a>
+      <a href="{IG}" target="_blank" rel="noopener" data-magnet>Instagram</a>
+      <a href="{YT}" target="_blank" rel="noopener" data-magnet>YouTube</a>
     </div>
     <p class="foot-fine mono">© 2026 Adham Tamer · Ismailia, Egypt · <span data-clock>--:--</span> local</p>
   </div>
@@ -286,14 +292,15 @@ def build_home():
                 url(), og_image="og-home.jpg", ld=ld_home()) + topnav() + palette() + menu() + f"""
 <main id="main">
   <section class="hero" id="hero" data-station="0">
-    <p class="eyebrow mono"><span class="dot" aria-hidden="true"></span><span class="eb">AI engineer · Ismailia, Egypt</span><span class="sep" aria-hidden="true">/</span><span class="eb">open to AI/ML roles</span></p>
+    <p class="eyebrow mono"><span class="dot" aria-hidden="true"></span><span class="eb">AI engineer · Ismailia, Egypt</span></p>
     <h1 class="display" data-split>Adham<br>Tamer</h1>
+    <p class="hero-sub">{html.escape(TITLE)}</p>
     <div class="hero-row">
       <div class="hero-main">
         <p class="lede"><span class="l-turn">Most models die in the notebook.</span><span class="l-proof"><em>Mine have to work:</em> a fire in a burning building, a script nobody has catalogued, a company that opens on Monday.</span></p>
         <dl class="facts mono">
           <div><dt>Now</dt><dd>Co-founder and CTO, Apex Group</dd></div>
-          <div><dt>Studying</dt><dd>BEng Electrical Engineering (AI), 2027</dd></div>
+          <div><dt>Studying</dt><dd>Engineer's degree in Artificial Intelligence, 2022–2027</dd></div>
         </dl>
       </div>
       <figure class="portrait">
@@ -322,6 +329,7 @@ def build_home():
       <p class="num mono">02</p>
       <p class="award-line">First place, <b>CU-AI NEXUS 2026</b>, Cairo University.</p>
       <p class="award-sub">EGP 100,000 team prize, with Dengineers: seven people from different universities. The team built AI Doctor Friend, the clinical co-pilot above.</p>
+      <p class="award-sub award-tv">Egyptian television covered the win too: the team appeared on <bdi lang="ar" dir="rtl">القنال اليوم</bdi>, the Channel 4 programme, to talk about AI Doctor Friend and the prize.</p>
       <p class="award-fine mono">1,033 students · 217 teams · 36 universities · 40 judges</p>
     </div>
   </section>
