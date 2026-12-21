@@ -306,6 +306,30 @@ PROJECTS = [
           ("03", "Model", "XGBoost"),
           ("04", "Evaluate", "Accuracy, precision, recall, AUC")],
   ),
+  dict(
+    slug="cinematch",
+    n="10",
+    title="CineMatch",
+    short="Five recommender approaches blended by tuned weights, at 0.3973 NDCG@10 on MovieLens 1M.",
+    metric="0.3973",
+    metric_label="NDCG@10, tuned hybrid",
+    tagline="Five recommenders, one blend, and the test kept to users the tuning never saw.",
+    role="Team course project. My part: React frontend, Approach Lab, evaluation page",
+    year="2026",
+    stack="React (Vite) · FastAPI · PostgreSQL · Docker Compose · scikit-learn",
+    links=[("GitHub", "https://github.com/EngAdhamTamer/CineMatch")],
+    metrics=[("0.3973", "NDCG@10"), ("0.3233", "Precision@10"), ("5", "approaches"), ("1,500", "test users")],
+    sections=[
+      ("01", "Context", """
+        <p>One recommender is easy to make look good and hard to make useful. Collaborative filtering dies on a new user, content-based dies on taste, and neither explains itself. The project was to build five approaches, blend them, and then measure the blend on users the tuning never touched.</p>"""),
+      ("02", "Approach", """
+        <p>The team built content-based, collaborative, demographic, knowledge-based and matrix-factorisation recommenders, the last as an explicit biased MF for ratings and an implicit ALS/WRMF model for ranking. A weighted hybrid was tuned on 500 users and reported on 1,500 different ones. FastAPI and PostgreSQL behind a React front end, the whole stack in Docker Compose, with TMDB enrichment so new films are not invisible.</p>
+        <p>My part was the React frontend, the Approach Lab that shows the five approaches side by side with the hybrid, and the evaluation page.</p>"""),
+      ("03", "Result", """
+        <p>The tuned hybrid reaches 0.3973 NDCG@10 and 0.3233 Precision@10 for returning users, against 0.0299 NDCG@10 for content-based alone, and holds up at cold start: 0.186 NDCG@10 with five ratings, against 0.136 for collaborative filtering.</p>"""),
+    ],
+    pipe=[("01", "Blend", "Five approaches, tuned weights"), ("02", "Serve", "FastAPI + PostgreSQL"), ("03", "Show", "React: Approach Lab, Evaluation"), ("04", "Measure", "NDCG@10 on 1,500 unseen users")],
+  ),
 ]
 
 CERT_ROWS = [

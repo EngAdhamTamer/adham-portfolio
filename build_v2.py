@@ -316,10 +316,10 @@ def build_home():
     <div class="station-head">
       <span class="num mono">01</span>
       <h2>Selected work</h2>
-      <p class="station-note mono">Nine systems. Each one runs somewhere real.</p>
+      <p class="station-note mono">Ten systems. Each one runs somewhere real.</p>
     </div>
     {featured()}
-    <p class="rest-lab mono">Eight more</p>
+    <p class="rest-lab mono">Nine more</p>
     <ul class="projects">{projects}</ul>
   </section>
 
