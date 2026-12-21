@@ -14,6 +14,7 @@ v1 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(v1)
 
 PROJECTS = v1.PROJECTS
+DEMOS = getattr(v1, "DEMOS", [])
 CERT_ROWS = v1.CERT_ROWS
 STACK = v1.STACK
 TIMELINE = v1.TIMELINE
@@ -174,7 +175,10 @@ def palette():
     items = "".join(
         f'<li><a href="{p["slug"]}.html" data-kind="project"><span class="n">{p["n"]}</span>'
         f'<span class="t">{p["title"]}</span><span class="m">{p["metric"]} · {p["metric_label"]}</span></a></li>'
-        for p in PROJECTS)
+        for p in PROJECTS) + "".join(
+        f'<li><a href="{d["href"]}" target="_blank" rel="noopener" data-kind="link"><span class="n">{d["n"]}</span>'
+        f'<span class="t">{d["title"]}</span><span class="m">{d["metric"]} · {d["metric_label"]}</span></a></li>'
+        for d in DEMOS)
     secs = "".join(
         f'<li><a href="index.html#{sid}" data-kind="section"><span class="n">·</span>'
         f'<span class="t">{name}</span><span class="m">section</span></a></li>'
@@ -251,6 +255,20 @@ def project_li(p):
 </li>"""
 
 
+def demo_li(d):
+    return f"""<li class="proj" data-proj>
+  <a href="{d['href']}" target="_blank" rel="noopener" data-cursor="open" data-magnet>
+    <span class="proj-n mono">{d['n']}</span>
+    <span class="proj-body">
+      <span class="proj-title">{d['title']}</span>
+      <span class="proj-short">{d['short']}</span>
+    </span>
+    <span class="proj-metric"><b>{d['metric']}</b><span>{d['metric_label']}</span></span>
+    <span class="proj-go" aria-hidden="true">→</span>
+  </a>
+</li>"""
+
+
 def featured():
     p = next(x for x in PROJECTS if x["slug"] == "ai-doctor-friend")
     pipe = "".join(
@@ -276,7 +294,7 @@ def featured():
 
 
 def build_home():
-    projects = "".join(project_li(p) for p in PROJECTS if p["slug"] != "ai-doctor-friend")
+    projects = "".join(project_li(p) for p in PROJECTS if p["slug"] != "ai-doctor-friend") + "".join(demo_li(d) for d in DEMOS)
     certs = "".join(
         f'<li class="certs-grp mono">{g}</li>' + "".join(
             f'<li><span class="c">{n}</span><span class="h">{h}</span><span class="d mono">{d}</span></li>'

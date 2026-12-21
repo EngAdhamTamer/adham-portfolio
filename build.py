@@ -710,3 +710,29 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# ---------------------------------------------------------------------------
+# Live demos. They are full projects but their case lives on the demo itself,
+# so they render as cards and palette entries with an external or local href
+# instead of generating a case page here.
+DEMOS = [
+  dict(n="11", title="Quotation · عرض سعر", href="https://engadhamtamer.github.io/boq-to-quote/",
+       metric="Live", metric_label="public demo",
+       short="A bill of quantities turned into a priced quotation for a fit-out contractor: every line costed from its material rate and labour hours, overhead and margin built on top, and the five rate assumptions changeable so the whole quote moves."),
+  dict(n="12", title="Elesnawy Automotive", href="elesnawy-automotive.html",
+       metric="Live", metric_label="public demo",
+       short="An Arabic-first management system for a car service and inspection centre: bookings, tablet inspection sheets with printable PDF reports, POS, inventory and daily closing."),
+  dict(n="13", title="Midad · مَدَد", href="midad-fitout-routing.html",
+       metric="Live", metric_label="public demo",
+       short="An Arabic RTL supply platform for fit-out work: every order line is routed by itself to the supplier that can cover it and pays the engineer the most, and the supplier and the customer never identify each other."),
+  dict(n="14", title="Sufra · سُفرة", href="https://engadhamtamer.github.io/sufra-restaurant-orders/",
+       metric="Live", metric_label="public demo",
+       short="An Arabic RTL restaurant ordering system: a storefront, a live kitchen screen, a courier app and a customer account, built around one idea - the delivery time is computed from the kitchen's real queue, and when the kitchen is full the site offers the next slot it can actually keep instead of over-promising."),
+  dict(n="15", title="Miqyas · مِقياس", href="miqyas-branch-performance.html",
+       metric="Live", metric_label="public demo",
+       short="A branch performance system built on aggregate camera counts: queue wait, occupancy and conversion per zone, so a manager can staff the counter without anyone being identified. No faces, no person tracks, no per-employee scores - and a minimum group size so a quiet hour can never be read as one person."),
+  dict(n="16", title="Raseed · رصيد", href="https://engadhamtamer.github.io/raseed-stock-purchasing/",
+       metric="Live", metric_label="public demo",
+       short="Stock and purchasing for a small hardware shop: every suggested order quantity shows its arithmetic, the draft purchase order is grouped by supplier, and receiving updates stock and writes a movement."),
+]
