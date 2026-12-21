@@ -35,7 +35,7 @@ IG = v1.IG
 YT = v1.YT
 APEX = v1.APEX
 TITLE = v1.TITLE
-# YT is kept as a constant but deliberately not surfaced anywhere on the site yet.
+# YT and IG are kept as constants but deliberately not surfaced anywhere on the site yet.
 
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
            "%3Crect width='32' height='32' fill='%230B0A09'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23FF5A1F'/%3E%3C/svg%3E")
@@ -103,7 +103,7 @@ def ld_person():
         "worksFor": {"@type": "Organization", "name": "Apex Group", "url": APEX},
         "alumniOf": {"@type": "CollegeOrUniversity", "name": "New Ismailia National University"},
         "address": {"@type": "PostalAddress", "addressLocality": "Ismailia", "addressCountry": "EG"},
-        "sameAs": [LI, GH, IG],
+        "sameAs": [LI, GH],
         "knowsAbout": ["Edge AI", "Computer vision", "Instance segmentation", "Sensor fusion",
                        "Reinforcement learning", "Robotics (ROS)",
                        "Retrieval-augmented generation", "Knowledge graphs", "ERP systems"],
@@ -227,7 +227,6 @@ def foot():
       <a href="tel:{PHONE_HREF}" data-magnet>{PHONE_DISPLAY}</a>
       <a href="{GH}" target="_blank" rel="noopener" data-magnet>GitHub</a>
       <a href="{LI}" target="_blank" rel="noopener" data-magnet>LinkedIn</a>
-      <a href="{IG}" target="_blank" rel="noopener" data-magnet>Instagram</a>
     </div>
     <p class="foot-fine mono">© 2026 Adham Tamer · Ismailia, Egypt · <span data-clock>--:--</span> local</p>
   </div>
