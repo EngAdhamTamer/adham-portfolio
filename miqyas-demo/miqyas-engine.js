@@ -12,7 +12,8 @@
   "use strict";
 
   const PIPELINE_VERSION = "0.1.0";
-  const MODEL_VERSION = "opencv-fg-person-v1";
+  const MODEL_VERSION = "browser-miqyas-engine-v0.1";
+  const BENCH_MODEL_VERSION = "opencv-fg-person-v1";
   const BRANCH_ID = "br-pilot-01";
   const BRANCH_NAME = "Pilot Branch (Browser Sandbox Rig)";
 
@@ -1058,7 +1059,7 @@
     bench: {
       bench_run_at: new Date().toISOString(),
       pipeline_version: PIPELINE_VERSION,
-      model_version: MODEL_VERSION,
+      model_version: BENCH_MODEL_VERSION,
       measurement_basis: "synthetic_test_rig",
       clips_evaluated: 3,
       all_thresholds_passed: true,

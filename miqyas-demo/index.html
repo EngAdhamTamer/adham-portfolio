@@ -66,7 +66,7 @@
       <div>
         <h2 data-i18n="hero_heading">Measured branch operations, without covert surveillance.</h2>
         <p data-i18n="hero_desc">
-          Every figure below is computed live by the Python pipeline and tagged with its exact measurement basis, coverage ratio, and confidence. Live branch cameras remain programmatically blocked until Phase 0 and Section 14 gates are signed.
+          Every figure below is computed live in your browser by the Miqyas analysis engine and tagged with its exact measurement basis, coverage ratio, and confidence. Live branch cameras remain programmatically blocked until Phase 0 and Section 14 gates are signed.
         </p>
       </div>
       <div class="meta-telemetry">
@@ -94,7 +94,7 @@
           <div>
             <h3 data-i18n="cv_title">Phase 1 — Deterministic Video Analysis &amp; Derived-Only Replay</h3>
             <p data-i18n="cv_sub">
-              Runs the real OpenCV detector, pre-inference privacy mask, camera-local ByteTrack tracker, queue state machine, and stream health monitor on an encoded <code>.mp4</code> clip. Zero raw frames are stored.
+              Runs the browser-native Miqyas analysis engine — pre-inference privacy mask, camera-local tracker, queue state machine, and stream health monitor — on the synthetic rig or an uploaded clip locally in your browser. Zero raw frames are uploaded or stored.
             </p>
           </div>
           <div class="control-row">
@@ -341,7 +341,7 @@
         <div class="surface-header">
           <div>
             <h3 data-i18n="redteam_title">Section 3 Hard-Limits Verification Lab</h3>
-            <p data-i18n="redteam_sub">Hard limits are compiled refusals, not settings. Trigger any prohibited action below to inspect the live HTTP 403 refusal returned by the backend and recorded in the audit log.</p>
+            <p data-i18n="redteam_sub">Hard limits are compiled refusals, not settings. Trigger any prohibited action below to inspect the live HTTP 403 refusal returned by the policy engine and recorded in the session audit log.</p>
           </div>
           <button id="probeLiveCamBtn" type="button" class="btn btn-danger-outline btn-sm">Attempt Unsigned Live RTSP Camera Activation</button>
         </div>
@@ -353,18 +353,18 @@
           <button type="button" class="btn btn-secondary btn-sm" data-probe="raw_video_retention">Probe: Retain Raw Video (30 Days)</button>
           <button type="button" class="btn btn-secondary btn-sm" data-probe="excluded_dataset">Probe: Load Excluded WIDER FACE Dataset</button>
         </div>
-        <div id="probeConsole" class="probe-console">Click any probe above to execute a live hard-limit check against the FastAPI backend.</div>
+        <div id="probeConsole" class="probe-console">Click any probe above to execute a live hard-limit check against the Miqyas policy engine.</div>
       </div>
 
       <div class="surface">
         <div class="surface-header">
           <div>
             <h3 data-i18n="bench_title">Section 13 Bench &amp; Section 15 Failure Drills</h3>
-            <p>Execute real synthetic <code>.mp4</code> benchmarks and all 5 operational fault drills live.</p>
+            <p>Inspect the recorded Section 13 synthetic <code>.mp4</code> accuracy bench (from <code>docs/bench-synthetic-v0.1.0.json</code>) and all 5 Section 15 operational fault drills verified in CI.</p>
           </div>
-          <button id="runBenchBtn" type="button" class="btn btn-primary btn-sm">Run Live Bench &amp; Drills</button>
+          <button id="runBenchBtn" type="button" class="btn btn-primary btn-sm">Load Bench &amp; Drills Report</button>
         </div>
-        <div id="benchArea"><p class="muted">Click "Run Live Bench &amp; Drills" to evaluate 3 synthetic clips and 5 failure drills live.</p></div>
+        <div id="benchArea"><p class="muted">Click "Load Bench &amp; Drills Report" to inspect the 8 Section 13 synthetic rig metrics and 5 operational failure drills verified in GitHub Actions CI.</p></div>
       </div>
 
       <div class="two-col">
@@ -394,8 +394,8 @@
   </main>
 
   <footer class="site-footer">
-    <span>Miqyas (مِقياس) · Commercial-License Compliant (No AGPL Weights) · Raw Video Retention: 0 Days</span>
-    <span><a href="/docs" style="color:var(--accent);text-decoration:none;font-weight:600;">OpenAPI Docs (/docs)</a> · <a href="/metrics" style="color:var(--accent);text-decoration:none;font-weight:600;">Prometheus (/metrics)</a></span>
+    <span>Miqyas (مِقياس) · Browser-Native Analysis Engine · Raw Video Retention: 0 Days</span>
+    <span><a href="https://github.com/EngAdhamTamer/miqyas" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;font-weight:600;">GitHub Repo ↗</a> · <a href="https://github.com/EngAdhamTamer/miqyas/blob/main/LIMITATIONS.md" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;font-weight:600;">Limitations ↗</a> · <a href="../miqyas.html" style="color:var(--accent);text-decoration:none;font-weight:600;">Case Study →</a></span>
   </footer>
 
   <script src="./miqyas-engine.js"></script>

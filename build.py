@@ -437,7 +437,8 @@ PROJECTS = [
           <li><b>Commercial-safe stack &amp; gated live RTSP.</b> Apache-2.0 RT-DETR ONNX / OpenCV (zero Ultralytics AGPL-3.0 weights, excluded datasets blocked in code), and all 15 live camera gates stay closed by default until signed.</li>
         </ul>"""),
       ("04", "Interactive Workbench", """
-        <p>A full bilingual workbench (English LTR and Arabic RTL) backed by FastAPI REST, WebSockets, and TimescaleDB OSS lets operators replay derived geometry at 60 fps with zero stored frames, test counterfactual counter openings, audit shift records, and fire live Section 3 hard-limit refusal probes.</p>
+        <p>In the repository (<code>miqyas serve</code> / Docker Compose), the bilingual workbench (English LTR and Arabic RTL) runs against the Python CV pipeline, FastAPI REST, WebSockets, and TimescaleDB OSS — where the four screenshots below were captured.</p>
+        <p>The public <a href="miqyas-demo/index.html">Live Workbench Demo</a> hosted on this portfolio is a standalone browser-native port (<code>miqyas-engine.js</code>) with no backend server: it runs the Erlang C and Monte Carlo queueing models, Queue FSM, client-side video motion analysis with pre-inference masking, RBAC isolation, and hard-limit refusals directly in your browser, with zero frames uploaded.</p>
         <div class="case-gallery">
           <figure><img src="assets/miqyas-01-cv-replay.webp" width="1440" height="980" alt="Miqyas CV Pipeline Replay Workbench showing derived telemetry, pre-inference privacy mask, and event stream" decoding="async"><figcaption class="mono">01 · Derived-Only CV Pipeline Replay &amp; Privacy Masking</figcaption></figure>
           <figure><img src="assets/miqyas-02-counterfactual.webp" width="1440" height="980" alt="Miqyas Erlang C and Monte Carlo counterfactual comparison with evidence gate" decoding="async"><figcaption class="mono">02 · Counterfactual Staffing &amp; Evidence-Gated Engine</figcaption></figure>

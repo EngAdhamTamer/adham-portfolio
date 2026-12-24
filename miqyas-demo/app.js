@@ -14,7 +14,7 @@ const I18N = {
     nav_governance: "04 · Hard Limits Lab, Gates & Bench",
     hero_heading: "Measured branch operations, without covert surveillance.",
     hero_desc:
-      "Every figure below is computed live by the Python pipeline and tagged with its exact measurement basis, coverage ratio, and confidence. Live branch cameras remain programmatically blocked until Phase 0 and Section 14 gates are signed.",
+      "Every figure below is computed live in your browser by the Miqyas analysis engine and tagged with its exact measurement basis, coverage ratio, and confidence. Live branch cameras remain programmatically blocked until Phase 0 and Section 14 gates are signed.",
     cv_title: "Phase 1 — Deterministic Video Analysis & Derived-Only Replay",
     btn_run_rig: "Run Pipeline",
     btn_upload_clip: "Analyze Uploaded Clip (Purged Immediately)",
@@ -48,7 +48,7 @@ const I18N = {
     nav_governance: "04 · مختبر الحدود الصلبة والبوابات والدقة",
     hero_heading: "تشغيل فروع مُقاس بالأدلة، بلا مراقبة متخفية.",
     hero_desc:
-      "كل رقم معروض هنا يُحسب مباشرةً من خط المعالجة مع إظهار مصدر القياس ونسبة التغطية والثقة. تبقى الكاميرات الحية محجوبة برمجياً حتى توقيع بوابات المرحلة 0 والقسم 14.",
+      "كل رقم معروض هنا يُحسب مباشرةً في متصفحك عبر محرك تحليل مقياس مع إظهار مصدر القياس ونسبة التغطية والثقة. تبقى الكاميرات الحية محجوبة برمجياً حتى توقيع بوابات المرحلة 0 والقسم 14.",
     cv_title: "المرحلة 1 — تحليل الفيديو المسجل وإعادة العرض بالبيانات المشتقة فقط",
     btn_run_rig: "تشغيل الخط التحليلي",
     btn_upload_clip: "تحليل فيديو مرفوع (يُحذف فورياً)",
@@ -903,7 +903,7 @@ document.getElementById("reloadGatesBtn").addEventListener("click", loadGates);
 
 document.getElementById("runBenchBtn").addEventListener("click", async () => {
   const area = document.getElementById("benchArea");
-  area.innerHTML = `<p class="muted">Encoding 3 synthetic .mp4 clips, replaying through production pipeline, and running 5 failure drills…</p>`;
+  area.innerHTML = `<p class="muted">Loading recorded Section 13 synthetic rig bench report and 5 CI failure drills…</p>`;
   const res = await fetch("/api/v1/bench/run-synthetic", { method: "POST", headers: actorHeaders("auditor", "aud-01") });
   const d = await res.json();
   if (!res.ok) return (area.innerHTML = `<div class="notice-bar danger">${d.detail}</div>`);
