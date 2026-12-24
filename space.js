@@ -1,5 +1,5 @@
-/* space.js — the site's space. Hand-written WebGL, no library.
-   A corridor of points the camera flies down as you scroll. */
+/* space.js — Sculptural 3D LiDAR Topographic Depth Field (hand-written WebGL, zero dependencies).
+   An atmospheric undulating point-cloud terrain + depth contours that glides smoothly with scroll & cursor. */
 (function () {
   var canvas = document.getElementById('space');
   if (!canvas) return;
@@ -9,88 +9,99 @@
   if (!gl) { document.documentElement.classList.add('no-webgl'); return; }
 
   var mobile = window.matchMedia('(max-width: 820px)').matches;
-  var COUNT = mobile ? 4200 : 9000;
-  var DEPTH = 190;                 // how far the corridor runs
-  var TRAVEL = 150;                // how far the camera travels across the page
+  var COLS = mobile ? 66 : 112;
+  var ROWS = mobile ? 64 : 88;
+  var TERRAIN_COUNT = COLS * ROWS;
+  var RING_COUNT = mobile ? 420 : 960;
+  var COUNT = TERRAIN_COUNT + RING_COUNT;
+  var DEPTH = 165;
+  var TRAVEL = 92;
 
-  /* ---------- geometry ---------- */
   var pos = new Float32Array(COUNT * 3);
   var col = new Float32Array(COUNT * 3);
   var seed = new Float32Array(COUNT);
-  for (var i = 0; i < COUNT; i++) {
-    var z, x, y;
-    if (i % 5 === 4) {
-      // scanner rings: cross-sections of the space, every 7 units
-      var ringN = Math.floor(DEPTH / 7);
-      var which = Math.floor(Math.random() * ringN);
-      var rz = 4 - which * 7;
-      var ra = Math.random() * Math.PI * 2;
-      var rr = 3.0 + Math.sin(rz * 0.07) * 1.2 + Math.sin(rz * 0.021 + 1.7) * 1.8 + (which / ringN) * 9.0;
-      z = rz; x = Math.cos(ra) * rr; y = Math.sin(ra) * rr * 0.72 - 0.4;
-    } else if (i % 5 < 3) {
-      // corridor: a tube the camera flies down
-      var t = Math.random();
-      z = 6 - t * DEPTH;
-      var ang = Math.random() * Math.PI * 2;
-      var rBase = 3.0 + Math.sin(z * 0.07) * 1.2 + Math.sin(z * 0.021 + 1.7) * 1.8 + t * 9.0;
-      var r = rBase + Math.pow(Math.random(), 1.6) * 7.0;
-      if (Math.random() < 0.10) r *= 0.35;
-      x = Math.cos(ang) * r;
-      y = Math.sin(ang) * r * 0.72;
-    } else {
-      // ground: a receding survey grid, the floor of the space
-      var gz = 6 - Math.random() * DEPTH;
-      var gx = (Math.random() * 2 - 1) * (8 + gz * -0.16);
-      z = gz; x = gx; y = -2.6 + Math.sin(gz * 0.06) * 0.25;
+
+  var idx = 0;
+  for (var r = 0; r < ROWS; r++) {
+    var v = r / (ROWS - 1);
+    var z = 8 - v * DEPTH;
+    for (var c = 0; c < COLS; c++) {
+      var u = c / (COLS - 1) - 0.5;
+      var x = u * (34 + v * 28);
+      // Organic dual-ridge topographic canyon inspired by LiDAR elevation sweeps
+      var valley = Math.pow(Math.abs(u * 2.1), 1.65) * 4.2;
+      var ridge = Math.sin(x * 0.16 + z * 0.065) * 1.35 + Math.cos(x * 0.09 - z * 0.09) * 1.1;
+      var y = -3.8 + valley + ridge;
+
+      pos[idx * 3] = x;
+      pos[idx * 3 + 1] = y;
+      pos[idx * 3 + 2] = z;
+
+      // Subtle elevation contour bands: vermilion crests, warm alabaster slopes, basalt floor
+      var contour = Math.abs(((y + 4.0) * 1.35) % 1.0 - 0.5);
+      if (contour < 0.045 && Math.abs(u) > 0.14) {
+        col[idx * 3] = 1.0; col[idx * 3 + 1] = 0.37; col[idx * 3 + 2] = 0.13;
+      } else if (y > 0.5) {
+        col[idx * 3] = 0.90; col[idx * 3 + 1] = 0.87; col[idx * 3 + 2] = 0.82;
+      } else {
+        col[idx * 3] = 0.44; col[idx * 3 + 1] = 0.41; col[idx * 3 + 2] = 0.38;
+      }
+      seed[idx] = Math.random();
+      idx++;
     }
-    pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z;
-    var pick = Math.random();
-    if (i % 5 === 4) { col[i * 3] = 1.0; col[i * 3 + 1] = 0.42; col[i * 3 + 2] = 0.18; }
-    else if (pick < 0.06) { col[i * 3] = 1.0; col[i * 3 + 1] = 0.35; col[i * 3 + 2] = 0.12; }
-    else if (pick < 0.24) { col[i * 3] = 0.42; col[i * 3 + 1] = 0.40; col[i * 3 + 2] = 0.37; }
-    else { col[i * 3] = 0.88; col[i * 3 + 1] = 0.86; col[i * 3 + 2] = 0.82; }
-    seed[i] = Math.random();
+  }
+
+  // Sparse LiDAR depth arcs sweeping softly overhead
+  for (var k = 0; k < RING_COUNT; k++) {
+    var arc = Math.floor(k / 40);
+    var rz = -6 - arc * 6.5;
+    var ang = (Math.random() - 0.5) * Math.PI * 1.15;
+    var rad = 8.5 + (arc % 5) * 1.4;
+    pos[idx * 3] = Math.sin(ang) * rad;
+    pos[idx * 3 + 1] = Math.cos(ang) * rad * 0.52 + 0.6;
+    pos[idx * 3 + 2] = rz;
+    col[idx * 3] = 1.0; col[idx * 3 + 1] = 0.38; col[idx * 3 + 2] = 0.14;
+    seed[idx] = 0.6 + Math.random() * 0.4;
+    idx++;
   }
 
   var vs = [
     'attribute vec3 aPos; attribute vec3 aCol; attribute float aSeed;',
-    'uniform mat4 uProj, uView; uniform float uTime;',
-    'varying vec3 vCol; varying float vFog; varying vec2 vScreen;',
+    'uniform mat4 uProj, uView; uniform float uTime; uniform float uAccent;',
+    'varying vec3 vCol; varying float vFog;',
     'void main(){',
     '  vec3 p = aPos;',
-    '  p.x += sin(uTime*0.16 + aSeed*6.283 + p.z*0.05)*0.32;',
-    '  p.y += cos(uTime*0.13 + aSeed*6.283 + p.z*0.04)*0.28;',
+    '  float wave = sin(uTime * 0.38 + p.x * 0.11 + p.z * 0.08) * 0.34;',
+    '  p.y += wave;',
     '  vec4 mv = uView * vec4(p, 1.0);',
     '  gl_Position = uProj * mv;',
     '  float d = -mv.z;',
-    '  gl_PointSize = clamp((1.6 + aSeed*2.0) * 64.0 / max(d, 0.1), 0.8, 11.0);',
-    '  vCol = aCol;',
-    '  vFog = smoothstep(95.0, 14.0, d) * smoothstep(0.6, 4.0, d) * 0.85;',
-    '  vScreen = gl_Position.xy / max(gl_Position.w, 0.001);',
+    '  gl_PointSize = clamp((1.35 + aSeed * 1.45) * 44.0 / max(d, 0.2), 0.7, 6.2);',
+    '  float isHot = step(0.95, aCol.r) * (1.0 - step(0.5, aCol.b));',
+    '  vCol = mix(aCol, aCol * (1.0 + uAccent * 0.55), isHot);',
+    '  vFog = smoothstep(105.0, 14.0, d) * smoothstep(1.2, 6.0, d) * 0.52;',
     '}'
   ].join('\n');
 
   var fs = [
     'precision mediump float;',
-    'varying vec3 vCol; varying float vFog; varying vec2 vScreen;',
-    'uniform float uAberr;',
+    'varying vec3 vCol; varying float vFog;',
     'void main(){',
     '  vec2 c = gl_PointCoord - 0.5;',
-    '  float a = smoothstep(0.5, 0.1, length(c));',
-    '  if (a <= 0.002) discard;',
-    '  float ab = uAberr * (0.004 + 0.02*length(vScreen));',
-    '  float rr = smoothstep(0.5, 0.1, length(c - vec2(ab, 0.0)));',
-    '  float bb = smoothstep(0.5, 0.1, length(c + vec2(ab, 0.0)));',
-    '  vec3 col = vec3(vCol.r*rr, vCol.g*a, vCol.b*bb);',
-    '  gl_FragColor = vec4(col, a*vFog);',
+    '  float a = smoothstep(0.5, 0.12, length(c));',
+    '  if (a <= 0.004) discard;',
+    '  gl_FragColor = vec4(vCol, a * vFog);',
     '}'
   ].join('\n');
 
   function sh(type, src) {
-    var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    var s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
     if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
     return s;
   }
+
   var prog = gl.createProgram();
   gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
   gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
@@ -107,18 +118,19 @@
     gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
     return b;
   }
-  buf(pos, 'aPos', 3); buf(col, 'aCol', 3); buf(seed, 'aSeed', 1);
+  buf(pos, 'aPos', 3);
+  buf(col, 'aCol', 3);
+  buf(seed, 'aSeed', 1);
 
   var uProj = gl.getUniformLocation(prog, 'uProj');
   var uView = gl.getUniformLocation(prog, 'uView');
   var uTime = gl.getUniformLocation(prog, 'uTime');
-  var uAberr = gl.getUniformLocation(prog, 'uAberr');
+  var uAccent = gl.getUniformLocation(prog, 'uAccent');
 
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
-  gl.clearColor(0.043, 0.039, 0.035, 1);
+  gl.clearColor(0.039, 0.035, 0.031, 1);
 
-  /* ---------- maths ---------- */
   function perspective(fovy, aspect, near, far) {
     var f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far);
     return new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0]);
@@ -137,18 +149,26 @@
     ]);
   }
 
-  /* ---------- state ---------- */
-  var dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 1.75);
-  var W = 0, H = 0;
+  var dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.4 : 1.75);
+  var W = 1, H = 1;
   function resize() {
-    W = canvas.clientWidth; H = canvas.clientHeight;
-    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    W = canvas.clientWidth || window.innerWidth;
+    H = canvas.clientHeight || window.innerHeight;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
     gl.viewport(0, 0, canvas.width, canvas.height);
   }
   resize();
-  window.addEventListener('resize', function () { dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 1.75); resize(); if (reduce) draw(0); });
+  window.addEventListener('resize', function () {
+    dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.4 : 1.75);
+    resize();
+    if (reduce) draw(performance.now());
+  });
 
   var px = 0, py = 0, tx = 0, ty = 0;
+  var accentTarget = 0, accentVal = 0;
+  window.__setSpaceMood = function (v) { accentTarget = v ? 1 : 0; };
+
   window.addEventListener('pointermove', function (e) {
     tx = (e.clientX / window.innerWidth) * 2 - 1;
     ty = (e.clientY / window.innerHeight) * 2 - 1;
@@ -160,24 +180,32 @@
   }
 
   var start = performance.now();
+  var smoothP = progress();
+
   function draw(now) {
     var t = (now - start) / 1000;
-    px += (tx - px) * 0.045; py += (ty - py) * 0.045;
+    px += (tx - px) * 0.04;
+    py += (ty - py) * 0.04;
+    accentVal += (accentTarget - accentVal) * 0.06;
+
     var p = progress();
-    var ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-    var eye = [px * 1.6, -py * 1.1, -ease * TRAVEL];
-    var roll = ease * 0.55 + px * 0.06;
-    var target = [2.6 + px * 3.0, -1.1 - py * 2.0, -ease * TRAVEL - 26];
+    smoothP += (p - smoothP) * 0.08;
+    var zPos = -smoothP * TRAVEL;
+
+    var eye = [px * 2.2, 1.9 - py * 1.0, zPos + 5];
+    var target = [1.8 + px * 3.4, -1.6 - py * 1.4, zPos - 26];
+    var roll = px * 0.035 + smoothP * 0.14;
     var up = [Math.sin(roll), Math.cos(roll), 0];
-    var proj = perspective(62 * Math.PI / 180, W / H, 0.1, 400);
+
+    var proj = perspective(56 * Math.PI / 180, W / Math.max(H, 1), 0.1, 360);
     var view = lookAt(eye, target, up);
+
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniformMatrix4fv(uProj, false, proj);
     gl.uniformMatrix4fv(uView, false, view);
     gl.uniform1f(uTime, reduce ? 0 : t);
-    gl.uniform1f(uAberr, mobile ? 0.35 : 0.7);
+    gl.uniform1f(uAccent, accentVal);
     gl.drawArrays(gl.POINTS, 0, COUNT);
-    window.__spaceFrames = (window.__spaceFrames || 0) + 1;
   }
 
   if (reduce) {

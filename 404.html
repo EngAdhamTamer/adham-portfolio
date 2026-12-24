@@ -7,7 +7,7 @@
 <meta name="description" content="That page does not exist.">
 <link rel="canonical" href="https://engadhamtamer.github.io/adham-portfolio/404.html">
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#0B0A09">
+<meta name="theme-color" content="#0A0908">
 <meta name="author" content="Adham Tamer">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Adham Tamer">
@@ -22,71 +22,97 @@
 <meta name="twitter:title" content="Not found · Adham Tamer">
 <meta name="twitter:description" content="That page does not exist.">
 <meta name="twitter:image" content="https://engadhamtamer.github.io/adham-portfolio/og-home.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B0A09'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23FF5A1F'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A0908'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='%23FF5A1F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="v2.css?v=0a2975d7">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="v2.css?v=3050f25f">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="scroll-rail" aria-hidden="true"><i></i></div>
 <canvas id="space" aria-hidden="true"></canvas>
 <div class="veil" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 <div class="cursor" aria-hidden="true"><i class="ring"></i><i class="dot"></i><em class="label"></em></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <header class="top" id="top">
-  <a class="brand" href="index.html" aria-label="Adham Tamer, home"><i class="mark"></i><span>Adham Tamer</span></a>
-  <nav><a href="index.html#work" data-magnet>Work</a><a href="index.html#apex" data-magnet>Apex</a><a href="index.html#about" data-magnet>About</a><a href="index.html#contact" data-magnet>Contact</a></nav>
+  <a class="brand" href="index.html" aria-label="Adham Tamer, home">
+    <span class="brand-monogram" aria-hidden="true">AT</span>
+    <span class="brand-name">Adham Tamer</span>
+  </a>
+  <nav aria-label="Primary"><a href="index.html#work" data-magnet>Work</a><a href="index.html#award" data-magnet>Recognition</a><a href="index.html#apex" data-magnet>Apex</a><a href="index.html#about" data-magnet>About</a><a href="index.html#contact" data-magnet>Contact</a></nav>
   <div class="top-end">
-    <a class="hello" href="https://linkedin.com/in/adhamtamer" target="_blank" rel="noopener" aria-label="Say hello to Adham on LinkedIn, opens in a new tab" data-magnet><i class="hello-dot" aria-hidden="true"></i>Say hello<span class="hello-arrow" aria-hidden="true">↗</span></a>
-    <button class="cmd" type="button" aria-label="Open command palette" data-palette-open><span>Jump to</span><kbd>⌘K</kbd></button>
+    <button class="cmd" type="button" aria-label="Open command palette" data-palette-open><span>Jump</span><kbd>⌘K</kbd></button>
+    <a class="cv-pill" href="links/Adham_Tamer_CV_December2026.pdf" download="Adham Tamer - CV (December 2026).pdf" data-magnet>CV ↓</a>
     <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-menu-open><span class="mb-ico" aria-hidden="true"><i></i><i></i><i></i></span></button>
   </div>
 </header><dialog class="palette" id="palette" aria-label="Command palette">
-  <form method="dialog" class="palette-head"><input type="search" id="palette-input" placeholder="Jump to a project, a section, an email…" autocomplete="off" spellcheck="false"><kbd>esc</kbd></form>
-  <ul class="palette-list" id="palette-list"><li><a href="fire-edge.html" data-kind="project"><span class="n">01</span><span class="t">FIRE-EDGE</span><span class="m">85% mAP · at 35 ms on device</span></a></li><li><a href="ai-doctor-friend.html" data-kind="project"><span class="n">02</span><span class="t">AI Doctor Friend</span><span class="m">1st · CU-AI NEXUS 2026</span></a></li><li><a href="hieroglyph-detection.html" data-kind="project"><span class="n">03</span><span class="t">Hieroglyph Detection</span><span class="m">70.9% mAP · instance segmentation</span></a></li><li><a href="smart-home-energy.html" data-kind="project"><span class="n">04</span><span class="t">Smart Home Energy</span><span class="m">10.78% · energy saved</span></a></li><li><a href="abdeen-barber-shop.html" data-kind="project"><span class="n">05</span><span class="t">Abdeen Barber Shop</span><span class="m">Live · first paid client</span></a></li><li><a href="movie-knowledge-graph.html" data-kind="project"><span class="n">06</span><span class="t">Movie Knowledge Graph</span><span class="m">5 · recommendation strategies</span></a></li><li><a href="wordnet-falkordb.html" data-kind="project"><span class="n">07</span><span class="t">WordNet → FalkorDB</span><span class="m">3.8M · triples loaded</span></a></li><li><a href="falkormg.html" data-kind="project"><span class="n">08</span><span class="t">FalkorMG</span><span class="m">1.6M · WordNet nodes</span></a></li><li><a href="sms-spam-detection.html" data-kind="project"><span class="n">09</span><span class="t">SMS Spam Detection</span><span class="m">98.5% · test accuracy</span></a></li><li><a href="cinematch.html" data-kind="project"><span class="n">10</span><span class="t">CineMatch</span><span class="m">0.3973 · NDCG@10, tuned hybrid</span></a></li><li><a href="https://engadhamtamer.github.io/boq-to-quote/" target="_blank" rel="noopener" data-kind="link"><span class="n">11</span><span class="t">Quotation · عرض سعر</span><span class="m">Live · public demo</span></a></li><li><a href="elesnawy-automotive.html" target="_blank" rel="noopener" data-kind="link"><span class="n">12</span><span class="t">Elesnawy Automotive</span><span class="m">Live · public demo</span></a></li><li><a href="midad-fitout-routing.html" target="_blank" rel="noopener" data-kind="link"><span class="n">13</span><span class="t">Midad · مَدَد</span><span class="m">Live · public demo</span></a></li><li><a href="https://engadhamtamer.github.io/sufra-restaurant-orders/" target="_blank" rel="noopener" data-kind="link"><span class="n">14</span><span class="t">Sufra · سُفرة</span><span class="m">Live · public demo</span></a></li><li><a href="miqyas-branch-performance.html" target="_blank" rel="noopener" data-kind="link"><span class="n">15</span><span class="t">Miqyas · مِقياس</span><span class="m">Live · public demo</span></a></li><li><a href="https://engadhamtamer.github.io/raseed-stock-purchasing/" target="_blank" rel="noopener" data-kind="link"><span class="n">16</span><span class="t">Raseed · رصيد</span><span class="m">Live · public demo</span></a></li><li><a href="index.html#work" data-kind="section"><span class="n">·</span><span class="t">Selected work</span><span class="m">section</span></a></li><li><a href="index.html#award" data-kind="section"><span class="n">·</span><span class="t">Award</span><span class="m">section</span></a></li><li><a href="index.html#apex" data-kind="section"><span class="n">·</span><span class="t">Apex Group</span><span class="m">section</span></a></li><li><a href="index.html#about" data-kind="section"><span class="n">·</span><span class="t">About and stack</span><span class="m">section</span></a></li><li><a href="index.html#contact" data-kind="section"><span class="n">·</span><span class="t">Contact</span><span class="m">section</span></a></li>
-    <li><a href="mailto:adhamt864@gmail.com" data-kind="link"><span class="n">·</span><span class="t">Email Adham</span><span class="m">adhamt864@gmail.com</span></a></li>
-    <li><a href="https://linkedin.com/in/adhamtamer" target="_blank" rel="noopener" data-kind="link"><span class="n">·</span><span class="t">Say hello on LinkedIn</span><span class="m">in/adhamtamer</span></a></li>
-    <li><a href="https://github.com/EngAdhamTamer" target="_blank" rel="noopener" data-kind="link"><span class="n">·</span><span class="t">GitHub</span><span class="m">EngAdhamTamer</span></a></li>
+  <form method="dialog" class="palette-head">
+    <input type="search" id="palette-input" placeholder="Search 16 systems, stacks (PyTorch, FalkorDB, Jetson…), or actions…" autocomplete="off" spellcheck="false">
+    <kbd>esc</kbd>
+  </form>
+  <ul class="palette-list" id="palette-list">
+    <li data-search="resume pdf download cv"><a href="links/Adham_Tamer_CV_December2026.pdf" download="Adham Tamer - CV (December 2026).pdf"><span class="n">↓</span><span class="t">Download CV (PDF)</span><span class="m">Dec 2026</span></a></li>
+    <li data-search="copy email contact mail"><button type="button" data-copy="adhamt864@gmail.com" data-copy-msg="Email copied: adhamt864@gmail.com"><span class="n">⎘</span><span class="t">Copy email address</span><span class="m">adhamt864@gmail.com</span></button></li>
+    <li data-search="miqyas live workbench demo cv queue erlang rtl"><a href="miqyas-demo/index.html"><span class="n">▶</span><span class="t">Launch Miqyas · <bdi lang="ar" dir="rtl">مِقياس</bdi> Live Workbench</span><span class="m">Interactive Demo</span></a></li>
+    <li data-search="links card qr nfc whatsapp"><a href="links/index.html"><span class="n">↗</span><span class="t">Digital Contact Card (/links)</span><span class="m">WhatsApp · CV · Socials</span></a></li>
+    <li data-search="Python · ROS Noetic · YOLOv8n · TensorRT · Kalman filter · Jetson Xavier NX · Gazebo Edge-AI AR for firefighters: fire and human detection on a Jetson, no cloud, no GPS."><a href="fire-edge.html"><span class="n">01</span><span class="t">FIRE-EDGE</span><span class="m">85% mAP · at 35 ms on device</span></a></li><li data-search="React 19 · FastAPI · Gemma 4 31B · Ollama · faster-whisper · Three.js · Docker Clinical decision support for Egyptian-dialect consultations. First place, CU-AI NEXUS 2026."><a href="ai-doctor-friend.html"><span class="n">02</span><span class="t">AI Doctor Friend</span><span class="m">1st · CU-AI NEXUS 2026</span></a></li><li data-search="Python · YOLOv8n-seg · PyTorch · OpenCV · Tkinter Instance segmentation of ancient Egyptian hieroglyphs: 235,436 annotated instances."><a href="hieroglyph-detection.html"><span class="n">03</span><span class="t">Hieroglyph Detection</span><span class="m">70.9% mAP · instance segmentation</span></a></li><li data-search="Python · Q-learning · pandas · NumPy · Raspberry Pi A Q-learning agent that cuts simulated household consumption by 10.78% and runs on a Pi."><a href="smart-home-energy.html"><span class="n">04</span><span class="t">Smart Home Energy</span><span class="m">10.78% · energy saved</span></a></li><li data-search="Next.js 14 · React · Supabase · Tailwind CSS · Vercel A booking system a real shop uses: real-time slots, four steps, paid work."><a href="abdeen-barber-shop.html"><span class="n">05</span><span class="t">Abdeen Barber Shop</span><span class="m">Live · first paid client</span></a></li><li data-search="Python · FalkorDB · spaCy · Streamlit · Docker · TMDb API Recommendations built from actor, director and genre relationships in FalkorDB."><a href="movie-knowledge-graph.html"><span class="n">06</span><span class="t">Movie Knowledge Graph</span><span class="m">5 · recommendation strategies</span></a></li><li data-search="Python · FalkorDB · Docker · RDF / Turtle A generic RDF loader that puts 3.8 million triples into a graph database."><a href="wordnet-falkordb.html"><span class="n">07</span><span class="t">WordNet → FalkorDB</span><span class="m">3.8M · triples loaded</span></a></li><li data-search="Python · FalkorDB · FastAPI · React · Cytoscape.js · spaCy Metagraph operations on a graph database, plus the app that loads DOLCE, OntoWordNet and the full WordNet into it."><a href="falkormg.html"><span class="n">08</span><span class="t">FalkorMG</span><span class="m">1.6M · WordNet nodes</span></a></li><li data-search="Python · scikit-learn · XGBoost · NLTK · TF-IDF 98.5% accuracy from TF-IDF plus hand-built linguistic features and XGBoost."><a href="sms-spam-detection.html"><span class="n">09</span><span class="t">SMS Spam Detection</span><span class="m">98.5% · test accuracy</span></a></li><li data-search="React (Vite) · FastAPI · PostgreSQL · Docker Compose · scikit-learn Five recommender approaches blended by tuned weights, at 0.3973 NDCG@10 on MovieLens 1M."><a href="cinematch.html"><span class="n">10</span><span class="t">CineMatch</span><span class="m">0.3973 · NDCG@10, tuned hybrid</span></a></li><li data-search="Next.js 15 · React 19 · TypeScript · Tailwind CSS 4 An Arabic-first management system for a car service and inspection centre: bookings, tablet inspection sheets with printable PDF reports, POS, inventory and daily closing."><a href="elesnawy-automotive.html"><span class="n">11</span><span class="t">Elesnawy Automotive</span><span class="m">9 modules · live Arabic system</span></a></li><li data-search="Plain HTML · CSS · JavaScript · no build step · IBM Plex Sans Arabic An Arabic RTL supply platform for fit-out work: every order line is routed by itself to the supplier that can cover it and pays the engineer the most, and the supplier and the customer never identify each other."><a href="midad-fitout-routing.html"><span class="n">12</span><span class="t">Midad · <bdi lang="ar" dir="rtl">مَدَد</bdi></span><span class="m">routeLine · blind multi-supplier routing</span></a></li><li data-search="Python 3.12 · OpenCV · RT-DETR ONNX · ByteTrack · FastAPI · PostgreSQL · TimescaleDB · Valkey · MediaMTX · Docker Privacy-first CV queue analytics, Erlang C &amp; Monte Carlo staffing counterfactuals, and non-biometric shift records — 0 days raw video retention, 9 hard limits compiled into code."><a href="miqyas.html"><span class="n">13</span><span class="t">Miqyas · <bdi lang="ar" dir="rtl">مِقياس</bdi></span><span class="m">Live Demo · 0-day video · 30 CI tests</span></a></li><li data-search="HTML · CSS · JavaScript · BOQ Costing Engine A bill of quantities turned into a priced quotation for a fit-out contractor: every line costed from its material rate and labour hours, overhead and margin built on top, and the five rate assumptions changeable so the whole quote moves."><a href="https://engadhamtamer.github.io/boq-to-quote/" target="_blank" rel="noopener"><span class="n">14</span><span class="t">Quotation · <bdi lang="ar" dir="rtl">عرض سعر</bdi> ↗</span><span class="m">Live · public demo</span></a></li><li data-search="HTML · CSS · JavaScript · Live Queue Dispatch An Arabic RTL restaurant ordering system: a storefront, a live kitchen screen, a courier app and a customer account, built around one idea — the delivery time is computed from the kitchen&#x27;s real queue, and when the kitchen is full the site offers the next slot it can actually keep instead of over-promising."><a href="https://engadhamtamer.github.io/sufra-restaurant-orders/" target="_blank" rel="noopener"><span class="n">15</span><span class="t">Sufra · <bdi lang="ar" dir="rtl">سُفرة</bdi> ↗</span><span class="m">Live · public demo</span></a></li><li data-search="HTML · CSS · JavaScript · Inventory &amp; PO Engine Stock and purchasing for a small hardware shop: every suggested order quantity shows its arithmetic, the draft purchase order is grouped by supplier, and receiving updates stock and writes a movement."><a href="https://engadhamtamer.github.io/raseed-stock-purchasing/" target="_blank" rel="noopener"><span class="n">16</span><span class="t">Raseed · <bdi lang="ar" dir="rtl">رصيد</bdi> ↗</span><span class="m">Live · public demo</span></a></li><li><a href="index.html#work"><span class="n">§</span><span class="t">Selected work (16 systems)</span><span class="m">section</span></a></li><li><a href="index.html#award"><span class="n">§</span><span class="t">CU-AI NEXUS 2026 Recognition</span><span class="m">section</span></a></li><li><a href="index.html#apex"><span class="n">§</span><span class="t">Apex Group</span><span class="m">section</span></a></li><li><a href="index.html#about"><span class="n">§</span><span class="t">About, timeline & stack</span><span class="m">section</span></a></li><li><a href="index.html#contact"><span class="n">§</span><span class="t">Contact</span><span class="m">section</span></a></li>
+    <li><a href="https://linkedin.com/in/adhamtamer" target="_blank" rel="noopener"><span class="n">↗</span><span class="t">LinkedIn</span><span class="m">in/adhamtamer</span></a></li>
+    <li><a href="https://github.com/EngAdhamTamer" target="_blank" rel="noopener"><span class="n">↗</span><span class="t">GitHub</span><span class="m">EngAdhamTamer</span></a></li>
+    <li><a href="https://apexerp.dev" target="_blank" rel="noopener"><span class="n">↗</span><span class="t">Apex Group</span><span class="m">apexerp.dev</span></a></li>
   </ul>
-  <p class="palette-foot"><span>↑↓ to move</span><span>↵ to open</span><span>esc to close</span></p>
-</dialog><dialog class="menu" id="menu" aria-label="Menu">
+  <p class="palette-foot"><span>↑↓ navigate · ↵ open · esc close</span><span>16 systems indexed</span></p>
+</dialog><dialog class="menu" id="menu" aria-label="Site navigation">
   <div class="menu-in">
     <div class="menu-top">
-      <span class="mono">Index</span>
+      <span class="mono">Index · Adham Tamer</span>
       <button class="menu-btn menu-btn-sheet" type="button" data-menu-close aria-label="Close menu" aria-expanded="true"><span class="mb-ico" aria-hidden="true"><i></i><i></i><i></i></span></button>
     </div>
-    <nav class="menu-nav"><a href="index.html#work"><span class="mt">Work</span><span class="mn mono">01</span></a><a href="index.html#apex"><span class="mt">Apex</span><span class="mn mono">02</span></a><a href="index.html#about"><span class="mt">About</span><span class="mn mono">03</span></a><a href="index.html#contact"><span class="mt">Contact</span><span class="mn mono">04</span></a></nav>
+    <nav class="menu-nav"><a href="index.html#work"><span class="mt">Work</span><span class="mn mono">01</span></a><a href="index.html#award"><span class="mt">Recognition</span><span class="mn mono">02</span></a><a href="index.html#apex"><span class="mt">Apex</span><span class="mn mono">03</span></a><a href="index.html#about"><span class="mt">About</span><span class="mn mono">04</span></a><a href="index.html#contact"><span class="mt">Contact</span><span class="mn mono">05</span></a></nav>
     <div class="menu-cases">
-      <p class="mono menu-lab">Case files</p>
-      <ul><li><a href="fire-edge.html"><span class="cn mono">01</span>FIRE-EDGE</a></li><li><a href="ai-doctor-friend.html"><span class="cn mono">02</span>AI Doctor Friend</a></li><li><a href="hieroglyph-detection.html"><span class="cn mono">03</span>Hieroglyph Detection</a></li><li><a href="smart-home-energy.html"><span class="cn mono">04</span>Smart Home Energy</a></li><li><a href="abdeen-barber-shop.html"><span class="cn mono">05</span>Abdeen Barber Shop</a></li><li><a href="movie-knowledge-graph.html"><span class="cn mono">06</span>Movie Knowledge Graph</a></li><li><a href="wordnet-falkordb.html"><span class="cn mono">07</span>WordNet → FalkorDB</a></li><li><a href="falkormg.html"><span class="cn mono">08</span>FalkorMG</a></li><li><a href="sms-spam-detection.html"><span class="cn mono">09</span>SMS Spam Detection</a></li><li><a href="cinematch.html"><span class="cn mono">10</span>CineMatch</a></li></ul>
+      <p class="mono menu-lab">Case files (13)</p>
+      <ul><li><a href="fire-edge.html"><span class="cn mono">01</span>FIRE-EDGE</a></li><li><a href="ai-doctor-friend.html"><span class="cn mono">02</span>AI Doctor Friend</a></li><li><a href="hieroglyph-detection.html"><span class="cn mono">03</span>Hieroglyph Detection</a></li><li><a href="smart-home-energy.html"><span class="cn mono">04</span>Smart Home Energy</a></li><li><a href="abdeen-barber-shop.html"><span class="cn mono">05</span>Abdeen Barber Shop</a></li><li><a href="movie-knowledge-graph.html"><span class="cn mono">06</span>Movie Knowledge Graph</a></li><li><a href="wordnet-falkordb.html"><span class="cn mono">07</span>WordNet → FalkorDB</a></li><li><a href="falkormg.html"><span class="cn mono">08</span>FalkorMG</a></li><li><a href="sms-spam-detection.html"><span class="cn mono">09</span>SMS Spam Detection</a></li><li><a href="cinematch.html"><span class="cn mono">10</span>CineMatch</a></li><li><a href="elesnawy-automotive.html"><span class="cn mono">11</span>Elesnawy Automotive</a></li><li><a href="midad-fitout-routing.html"><span class="cn mono">12</span>Midad · <bdi lang="ar" dir="rtl">مَدَد</bdi></a></li><li><a href="miqyas.html"><span class="cn mono">13</span>Miqyas · <bdi lang="ar" dir="rtl">مِقياس</bdi></a></li></ul>
     </div>
     <div class="menu-foot mono">
+      <a href="links/Adham_Tamer_CV_December2026.pdf" download="Adham Tamer - CV (December 2026).pdf">Download CV ↓</a>
+      <a href="links/index.html">Contact Card ↗</a>
       <a href="mailto:adhamt864@gmail.com">adhamt864@gmail.com</a>
-      <a href="tel:+201098277469">+20 109 827 7469</a>
       <a href="https://linkedin.com/in/adhamtamer" target="_blank" rel="noopener">LinkedIn ↗</a>
     </div>
   </div>
 </dialog>
 <main id="main"><article class="case"><header class="case-head">
-<p class="case-kicker mono">404</p>
+<p class="case-kicker mono">404 · Not Found</p>
 <h1 class="display case-title">Off the map</h1>
 <p class="case-lede">This page does not exist, or it moved.</p>
-<p><a class="btn" href="index.html" data-magnet>Back to the site</a></p>
+<div class="case-cta-row">
+  <a class="btn-primary" href="index.html" data-magnet>Back to the portfolio →</a>
+  <button class="btn-ghost" type="button" data-palette-open data-magnet>Search with ⌘K</button>
+</div>
 </header></article></main>
 <footer class="foot" id="foot">
   <div class="foot-inner">
-    <p class="foot-big">Let's build something that has to work outside a notebook.</p>
+    <div class="foot-top">
+      <p class="foot-big">Let's build something that has to work outside a notebook.</p>
+      <a class="btn-ghost" href="#top" data-magnet>Back to top ↑</a>
+    </div>
     <div class="foot-links">
       <a href="mailto:adhamt864@gmail.com" data-magnet>adhamt864@gmail.com</a>
       <a href="tel:+201098277469" data-magnet>+20 109 827 7469</a>
       <a href="https://github.com/EngAdhamTamer" target="_blank" rel="noopener" data-magnet>GitHub</a>
       <a href="https://linkedin.com/in/adhamtamer" target="_blank" rel="noopener" data-magnet>LinkedIn</a>
+      <a href="https://apexerp.dev" target="_blank" rel="noopener" data-magnet>Apex Group</a>
+      <a href="links/index.html" data-magnet>Links Card</a>
+      <a href="links/Adham_Tamer_CV_December2026.pdf" download="Adham Tamer - CV (December 2026).pdf" data-magnet>CV (PDF)</a>
     </div>
-    <p class="foot-fine mono">© 2026 Adham Tamer · Ismailia, Egypt · <span data-clock>--:--</span> local</p>
+    <div class="foot-bottom mono">
+      <p class="foot-fine">© 2026 Adham Tamer · Ismailia, Egypt</p>
+      <p class="foot-fine"><span data-clock>--:-- EET</span> · Press ⌘K to jump anywhere</p>
+    </div>
   </div>
 </footer>
-<script src="space.js?v=e98223d2" defer></script>
-<script src="v2.js?v=f606d732" defer></script>
+<script src="space.js?v=2ef406c7" defer></script>
+<script src="v2.js?v=2eee9a19" defer></script>
 </body>
 </html>

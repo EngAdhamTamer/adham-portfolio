@@ -65,7 +65,7 @@ PROJECTS = [
     role="AI engineering developer, Dengineers (seven-person team)",
     year="2026",
     stack="React 19 · FastAPI · Gemma 4 31B · Ollama · faster-whisper · Three.js · Docker",
-    links=[],
+    links=[("Live product · Yashfii", "https://doctor.yashfii.com")],
     metrics=[("1st", "place, CU-AI NEXUS 2026"), ("EGP 100,000", "team prize"), ("5", "clinical portals"),
              ("42", "avatar blendshapes"), ("2", "safety engines, shadow mode"), ("78", "commits")],
     sections=[
@@ -329,6 +329,133 @@ PROJECTS = [
         <p>The tuned hybrid reaches 0.3973 NDCG@10 and 0.3233 Precision@10 for returning users, against 0.0299 NDCG@10 for content-based alone, and holds up at cold start: 0.186 NDCG@10 with five ratings, against 0.136 for collaborative filtering.</p>"""),
     ],
     pipe=[("01", "Blend", "Five approaches, tuned weights"), ("02", "Serve", "FastAPI + PostgreSQL"), ("03", "Show", "React: Approach Lab, Evaluation"), ("04", "Measure", "NDCG@10 on 1,500 unseen users")],
+  ),
+  dict(
+    slug="elesnawy-automotive", n="11", title="Elesnawy Automotive",
+    short="An Arabic-first management system for a car service and inspection centre: bookings, tablet inspection sheets with printable PDF reports, POS, inventory and daily closing.",
+    metric="9 modules", metric_label="live Arabic system",
+    tagline="A car service and inspection centre that runs its bookings, inspections and money in one Arabic-first system.",
+    role="Freelance build, end to end",
+    year="2026",
+    stack="Next.js 15 · React 19 · TypeScript · Tailwind CSS 4",
+    links=[("Live demo", "https://elesnawy-automotive-demo.vercel.app")],
+    metrics=[("9", "modules in one system"), ("2", "inspection sheet types"), ("PDF", "printable reports"), ("Arabic", "first interface"), ("Live", "public demo")],
+    sections=[
+      ("01", "Context", """
+        <p>Reception takes the booking, the engineer fills the inspection sheet, and the cashier closes the day. Those are usually three records of the same car. Here they are one record, in Arabic, from the first booking to the daily close.</p>"""),
+      ("02", "What it does", """
+        <ul>
+          <li><b>Booking and tracking.</b> Customers book a service or a full inspection online, then follow the job in a portal with their own customer code.</li>
+          <li><b>Inspections.</b> Engineers fill the periodic and the comprehensive sheet on a tablet, and the report comes out as a printable PDF.</li>
+          <li><b>Behind the counter.</b> POS, inventory, purchases and expenses sit in the same system as the bookings.</li>
+          <li><b>People and the day.</b> HR records, the daily closing, and an approval step the admin signs off.</li>
+          <li><b>Arabic first.</b> The interface is Arabic and right to left, written for the people who use it at the counter and in the workshop.</li>
+        </ul>"""),
+      ("03", "My part", """
+        <p>I built it end to end: the data model, the Arabic right-to-left interface, the engineer's tablet sheets and the PDF reports they print, and the modules behind the counter from POS to the daily closing.</p>
+        <p>The public demo runs on fake data and resets itself. The production system and the client's data stay private.</p>"""),
+    ],
+    pipe=[("01", "Book", "Online service & inspection scheduling with tracking code"),
+          ("02", "Inspect", "Periodic & comprehensive tablet sheets"),
+          ("03", "Report", "Certified printable Arabic PDF output"),
+          ("04", "Close", "POS, inventory, HR & admin daily approval")],
+  ),
+  dict(
+    slug="midad-fitout-routing", n="12", title="Midad · مَدَد",
+    short="An Arabic RTL supply platform for fit-out work: every order line is routed by itself to the supplier that can cover it and pays the engineer the most, and the supplier and the customer never identify each other.",
+    metric="routeLine", metric_label="blind multi-supplier routing",
+    tagline="An Arabic RTL supply platform for fit-out work: the customer orders materials, every line is routed on its own to the supplier that can cover it and pays the engineer the most, and the two sides never identify each other.",
+    role="Portfolio build, end to end",
+    year="2026",
+    stack="Plain HTML · CSS · JavaScript · no build step · IBM Plex Sans Arabic",
+    links=[("Live demo", "https://engadhamtamer.github.io/midad-fitout-routing/"), ("GitHub", GH + "/midad-fitout-routing")],
+    metrics=[("7", "screens, 4 open and 3 behind logins"), ("16", "materials in the storefront"), ("6", "suppliers, six delivery areas"), ("30/40/30", "payment plan per order"), ("Live", "public demo")],
+    sections=[
+      ("01", "Context", """
+        <p>A fit-out order is not one purchase. It is a list of materials that no single supplier carries: one has the tiles, another the sanitary ware, a third the paint. The engineer taking the order holds an agreement with each supplier, and the commission is different in every one of them.</p>
+        <p>Done by hand that means checking stock, coverage and lead time supplier by supplier, then picking one for each line. Done badly it means the customer and the supplier meet, and the engineer is cut out of the next order.</p>
+        <p>Midad is the demo of both halves: routing every line to the supplier that can actually cover it and pays the engineer the most, and keeping the two sides from ever identifying each other.</p>"""),
+      ("02", "What it does", """
+        <ul>
+          <li><b>Storefront.</b> The customer browses 16 finishing materials, builds a cart, optionally names the unit, picks a delivery area and a speed, and places the order. No supplier is ever named.</li>
+          <li><b>Supplier.</b> One supplier signs in and sees only its own lines: quantity, delivery area, its contracted commission, and a button to mark a line ready for pickup. No customer name, phone, address or sale price.</li>
+          <li><b>Engineer.</b> Every order, the supplier chosen for each line, the commission on each, and the courier status. Any line opens the full routing decision: every supplier, why it was excluded, and why the chosen one won.</li>
+          <li><b>Courier.</b> The engineer's shipping arm collects from the supplier's warehouse and delivers to the customer. It is the only role that sees both sides, which is what keeps the other two apart.</li>
+          <li><b>Accounts and admin.</b> A customer portal with invoices, a three-stage payment plan per order and spend grouped by unit, and a separate admin area that edits customers, orders, line statuses and each supplier's commission agreement.</li>
+        </ul>"""),
+      ("03", "The routing rule", """
+        <p><code>routeLine</code> is the whole product, and the rest of the app is built around it.</p>
+        <ol>
+          <li><b>Exclude</b> any supplier whose stock for that product is below the quantity, whose coverage zones do not include the order's area, or whose lead time is longer than the delivery speed the customer picked.</li>
+          <li><b>Rank</b> the survivors by the commission per unit in that supplier's own agreement, highest first, with ties broken on the shorter lead time and then on the larger stock.</li>
+          <li><b>Assign</b> the winner to the line.</li>
+        </ol>
+        <p>When nothing survives, the line is not forced onto a supplier. It is flagged as needing the engineer's decision: extend the delivery window, or split the line.</p>
+        <p>The commission is a contracted rate inside each supplier's agreement. It is not a percentage of the customer's sale price, and each supplier's terms are independent of the others. The interface says that where the money is shown.</p>"""),
+      ("04", "Who sees what", """
+        <ul>
+          <li><b>Customer.</b> Own orders, own invoices, own payment stages, spend per unit. Never the supplier of a line, never a commission.</li>
+          <li><b>Supplier.</b> Its own lines, quantities, delivery area and its own commission. Never the customer's name, phone, address or the sale price.</li>
+          <li><b>Courier.</b> The line, the supplier's warehouse, the delivery area and the customer's contact. Never the commission or the sale price.</li>
+          <li><b>Engineer and admin.</b> The engineer sees everything about routing and commission. The admin is the platform operator, not a supplier or a customer, so it is the one screen that holds both sides together.</li>
+        </ul>"""),
+      ("05", "What it is not", """
+        <p>Every supplier, customer, price, phone number and agreement in it is fictional, there is no payment gateway, and no order leaves the page. The demo logins are printed on the screens because there is no server: accounts, sessions, orders and payments live in the browser's localStorage in plain text, with no hashing and no permission checks. The login screen, the admin login, the portal and the footer all say so, and a reset button in the admin header restores the seed data.</p>
+        <p>The interface is Arabic and right to left throughout, in self-hosted IBM Plex Sans Arabic. Plain HTML, CSS and JavaScript, no framework and no build step, served by GitHub Pages from the repository root.</p>"""),
+    ],
+    pipe=[("01", "Order", "Customer selects finishing materials & delivery speed"),
+          ("02", "Exclude", "Filter out suppliers lacking stock, zone, or lead time"),
+          ("03", "Rank", "Sort survivors by commission, lead time & stock"),
+          ("04", "Isolate", "Blind fulfillment via courier arm — sides never meet")],
+  ),
+  dict(
+    slug="miqyas", n="13", title="Miqyas · مِقياس",
+    short="Privacy-first CV queue analytics, Erlang C & Monte Carlo staffing counterfactuals, and non-biometric shift records — 0 days raw video retention, 9 hard limits compiled into code.",
+    metric="Live Demo", metric_label="0-day video · 30 CI tests",
+    tagline="Privacy-first branch operations, computer-vision queue analytics, counterfactual staffing models, and fair non-biometric shift records — with nine hard limits enforced in code.",
+    role="End-to-end AI, CV pipeline, FastAPI backend & bilingual workbench",
+    year="2026",
+    stack="Python 3.12 · OpenCV · RT-DETR ONNX · ByteTrack · FastAPI · PostgreSQL · TimescaleDB · Valkey · MediaMTX · Docker",
+    links=[("Live Workbench Demo", "miqyas-demo/index.html"), ("GitHub", GH + "/miqyas"), ("CI Workflow", GH + "/miqyas/actions/workflows/ci.yml")],
+    metrics=[("0 days", "raw video retention"), ("9", "code-enforced hard limits"), ("30 / 30", "pytest & GitHub CI"), ("5 / 5", "operational failure drills"), ("0.9123", "track IDF1 (synthetic rig)"), ("15", "live RTSP activation gates")],
+    sections=[
+      ("01", "Context", """
+        <p>Most retail analytics tools quietly cross into employee surveillance, publish unverified accuracy figures, or recommend staffing changes without statistical backing. <b>Miqyas</b> is engineered around three operational questions — and nine non-negotiable privacy and fairness boundaries compiled directly into Python code rather than toggleable settings.</p>
+        <ul>
+          <li><b>Where and when do queues build?</b> Entrance counting, polygon queue length with floor-plane homography metres, wait-time p50/p90, and separate abandonment tracking.</li>
+          <li><b>What happens when a counter opens or closes?</b> Erlang C queueing and calibrated Monte Carlo discrete-event simulations outputting honest <code>[low, high]</code> wait-time ranges, basis labels, and plain-language assumptions.</li>
+          <li><b>Who carried the rush fairly?</b> Non-biometric POS till sign-in and time-clock reconciliation with conflict surfacing, RBAC self-view isolation, and a 48-hour audited correction flow — zero scores, zero percentiles, zero leaderboards.</li>
+        </ul>"""),
+      ("02", "CV & Streaming Architecture", "PIPE"),
+      ("03", "Hard Limits Enforced in Code", """
+        <p>Every privacy and employment boundary lives in <code>src/miqyas/policy/hard_limits.py</code> and is verified by automated tests and live <code>HTTP 403</code> red-team probes:</p>
+        <ul>
+          <li><b>Zero facial or demographic analysis.</b> Model capability and recursive field validators block age, gender, emotion, and facial embeddings before execution.</li>
+          <li><b>Zero audio &amp; zero cross-camera ReID.</b> MediaMTX strips audio at relay; tracker IDs stay strictly camera-local (<code>&lt;camera_id&gt;:&lt;int&gt;</code>) with expiring TTLs.</li>
+          <li><b>Zero employee ranking or automated HR actions.</b> <code>ContributionRecord</code> uses <code>extra="forbid"</code>, UI records sort alphabetically, cross-employee reads return <code>HTTP 403</code>, and automated HR/payroll triggers are blocked.</li>
+          <li><b>Evidence-gated recommendations.</b> Low-evidence windows (<code>&lt; 10 days</code> or <code>&lt; 80% coverage</code>) are downgraded, unproven causal phrasing is rejected with <code>HTTP 422</code>, and safety minimums cannot be overridden.</li>
+          <li><b>Commercial-safe stack &amp; gated live RTSP.</b> Apache-2.0 RT-DETR ONNX / OpenCV (zero Ultralytics AGPL-3.0 weights, excluded datasets blocked in code), and all 15 live camera gates stay closed by default until signed.</li>
+        </ul>"""),
+      ("04", "Interactive Workbench", """
+        <p>A full bilingual workbench (English LTR and Arabic RTL) backed by FastAPI REST, WebSockets, and TimescaleDB OSS lets operators replay derived geometry at 60 fps with zero stored frames, test counterfactual counter openings, audit shift records, and fire live Section 3 hard-limit refusal probes.</p>
+        <div class="case-gallery">
+          <figure><img src="assets/miqyas-01-cv-replay.webp" width="1440" height="980" alt="Miqyas CV Pipeline Replay Workbench showing derived telemetry, pre-inference privacy mask, and event stream" decoding="async"><figcaption class="mono">01 · Derived-Only CV Pipeline Replay &amp; Privacy Masking</figcaption></figure>
+          <figure><img src="assets/miqyas-02-counterfactual.webp" width="1440" height="980" alt="Miqyas Erlang C and Monte Carlo counterfactual comparison with evidence gate" decoding="async"><figcaption class="mono">02 · Counterfactual Staffing &amp; Evidence-Gated Engine</figcaption></figure>
+          <figure><img src="assets/miqyas-03-shift-rbac.webp" width="1440" height="980" alt="Miqyas non-biometric shift records with RBAC self-view isolation and 48h correction audit log" decoding="async"><figcaption class="mono">03 · Non-Biometric Shift Records &amp; 5-Role RBAC</figcaption></figure>
+          <figure><img src="assets/miqyas-04-hard-limits-rtl.webp" width="1440" height="980" alt="Miqyas Arabic RTL Hard Limits Red-Team Lab returning HTTP 403 and synthetic accuracy bench" decoding="async"><figcaption class="mono">04 · Hard-Limits Red-Team Lab &amp; Full Arabic RTL</figcaption></figure>
+        </div>"""),
+      ("05", "Measured Verification & Transparency", """
+        <p>All metrics are explicitly tagged with their source (<code>synthetic_test_rig</code>) and validated in GitHub Actions CI across 30 automated pytest cases:</p>
+        <ul>
+          <li><b>Section 13 Accuracy Bench (3 synthetic <code>.mp4</code> clips).</b> <code>0.00</code> normal &amp; peak entry/exit MAPE, <code>1.00</code> line-crossing F1, <code>0.20</code> queue-length MAE, <code>0.0s</code> wait-time MAE/p90 error, <code>0.9123</code> track continuity IDF1, and <code>1.00</code> black/freeze fault gap detection.</li>
+          <li><b>5 Operational Failure Drills (zero silent interpolation).</b> Verified clean <code>DATA_GAP</code> logging and recovery across camera unplug (dead-stream alert ≤ 60s), network outage with idempotent SQLite WAL replay, disk-full <code>ENOSPC</code>, NTP clock drift &gt; 2s rejection, and model crash/restart.</li>
+          <li><b>Deployment honesty.</b> Synthetic rig benchmarks validate math, tracking, and fault handling — not live branch accuracy. Real pilot accuracy requires 20–40 hours of double-annotated footage (<code>Cohen's kappa &gt;= 0.80</code>) before unlocking Phase 2 live RTSP gates.</li>
+        </ul>"""),
+    ],
+    pipe=[("01", "Mask & Monitor", "MediaMTX audio-stripped RTSP, pre-inference PIN-pad blackout, NTP & DATA_GAP health"),
+          ("02", "Detect & Track", "Apache-2.0 RT-DETR ONNX / OpenCV detectors + camera-local ByteTrack TTL IDs"),
+          ("03", "Model & Gate", "Queue FSM, homography metres, Erlang C + Monte Carlo counterfactuals & evidence gate"),
+          ("04", "Enforce & Audit", "9 hard limits in code, 5-role RBAC, 0-day raw video, 30 pytest + 5 failure drills in CI")],
   ),
 ]
 
@@ -713,26 +840,20 @@ if __name__ == "__main__":
 
 
 # ---------------------------------------------------------------------------
-# Live demos. They are full projects but their case lives on the demo itself,
-# so they render as cards and palette entries with an external or local href
-# instead of generating a case page here.
+# Live demos. They are full projects whose interactive case lives on the live
+# demo itself, so they render as project rows and palette entries with an
+# external href instead of generating a local case page here.
 DEMOS = [
-  dict(n="11", title="Quotation · عرض سعر", href="https://engadhamtamer.github.io/boq-to-quote/",
+  dict(n="14", title="Quotation · عرض سعر", href="https://engadhamtamer.github.io/boq-to-quote/",
        metric="Live", metric_label="public demo",
+       stack="HTML · CSS · JavaScript · BOQ Costing Engine",
        short="A bill of quantities turned into a priced quotation for a fit-out contractor: every line costed from its material rate and labour hours, overhead and margin built on top, and the five rate assumptions changeable so the whole quote moves."),
-  dict(n="12", title="Elesnawy Automotive", href="elesnawy-automotive.html",
+  dict(n="15", title="Sufra · سُفرة", href="https://engadhamtamer.github.io/sufra-restaurant-orders/",
        metric="Live", metric_label="public demo",
-       short="An Arabic-first management system for a car service and inspection centre: bookings, tablet inspection sheets with printable PDF reports, POS, inventory and daily closing."),
-  dict(n="13", title="Midad · مَدَد", href="midad-fitout-routing.html",
-       metric="Live", metric_label="public demo",
-       short="An Arabic RTL supply platform for fit-out work: every order line is routed by itself to the supplier that can cover it and pays the engineer the most, and the supplier and the customer never identify each other."),
-  dict(n="14", title="Sufra · سُفرة", href="https://engadhamtamer.github.io/sufra-restaurant-orders/",
-       metric="Live", metric_label="public demo",
-       short="An Arabic RTL restaurant ordering system: a storefront, a live kitchen screen, a courier app and a customer account, built around one idea - the delivery time is computed from the kitchen's real queue, and when the kitchen is full the site offers the next slot it can actually keep instead of over-promising."),
-  dict(n="15", title="Miqyas · مِقياس", href="miqyas-branch-performance.html",
-       metric="Live", metric_label="public demo",
-       short="A branch performance system built on aggregate camera counts: queue wait, occupancy and conversion per zone, so a manager can staff the counter without anyone being identified. No faces, no person tracks, no per-employee scores - and a minimum group size so a quiet hour can never be read as one person."),
+       stack="HTML · CSS · JavaScript · Live Queue Dispatch",
+       short="An Arabic RTL restaurant ordering system: a storefront, a live kitchen screen, a courier app and a customer account, built around one idea — the delivery time is computed from the kitchen's real queue, and when the kitchen is full the site offers the next slot it can actually keep instead of over-promising."),
   dict(n="16", title="Raseed · رصيد", href="https://engadhamtamer.github.io/raseed-stock-purchasing/",
        metric="Live", metric_label="public demo",
+       stack="HTML · CSS · JavaScript · Inventory & PO Engine",
        short="Stock and purchasing for a small hardware shop: every suggested order quantity shows its arithmetic, the draft purchase order is grouped by supplier, and receiving updates stock and writes a movement."),
 ]
