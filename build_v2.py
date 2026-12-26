@@ -118,7 +118,7 @@ STACK_PROOF = {
     "Cloud and DevOps": ["ai-doctor-friend", "miqyas", "falkormg", "wordnet-falkordb", "cinematch"],
     "Edge and robotics": ["fire-edge", "smart-home-energy", "miqyas"],
     "Web": ["ai-doctor-friend", "abdeen-barber-shop", "elesnawy-automotive", "cinematch", "falkormg"],
-    "Business systems": ["miqyas", "elesnawy-automotive", "midad-fitout-routing", "abdeen-barber-shop", "demo-14", "demo-15", "demo-16"],
+    "Business systems": ["miqyas", "elesnawy-automotive", "midad-fitout-routing", "abdeen-barber-shop", "demo-14", "demo-15", "demo-16", "demo-17"],
 }
 
 
