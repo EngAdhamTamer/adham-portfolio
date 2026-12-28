@@ -458,6 +458,38 @@ PROJECTS = [
           ("03", "Model & Gate", "Queue FSM, homography metres, Erlang C + Monte Carlo counterfactuals & evidence gate"),
           ("04", "Enforce & Audit", "9 hard limits in code, 5-role RBAC, 0-day raw video, 30 pytest + 5 failure drills in CI")],
   ),
+  dict(
+    slug="roadvision", n="14", title="RoadVision",
+    short="Vehicle detection, tracking, line counts and homography speed estimates from one fixed traffic camera, recounted live in the browser.",
+    metric="~75 ms", metric_label="recount, 402 frames",
+    tagline="A fixed traffic camera turned into line counts, speed estimates and safety alerts, with the counting line redrawn live in the browser.",
+    role="Solo: detection, tracking, calibration, alert rules and the browser viewer",
+    year="Dec 2026",
+    stack="Python \u00b7 YOLOv8n \u00b7 ByteTrack \u00b7 OpenCV \u00b7 FastAPI \u00b7 HTML5 Canvas",
+    links=[("Live demo", "https://engadhamtamer.github.io/car-detection/"), ("GitHub", GH + "/car-detection")],
+    metrics=[("402", "frames analysed"), ("68", "persistent tracks"), ("18", "line crossings"),
+             ("11", "safety alerts"), ("7.3 \u00d7 144 m", "road plane calibrated"), ("~75 ms", "recount in Python")],
+    sections=[
+      ("01", "Context", """
+        <p>The camera was already on the gantry and the counting was still done by hand. A fixed view of a dual carriageway gives you most of what a traffic count needs \u2014 position, direction, and a road plane you can measure \u2014 provided you can keep one identity on each vehicle across frames.</p>
+        <p>The constraint that shaped the build was the demo: it had to open in a browser with no install, no Python server and no GPU. So the detections are computed once and committed, and everything a visitor can change \u2014 the counting line, the calibration corners, the alert thresholds \u2014 is recomputed in the page while they drag it.</p>"""),
+      ("02", "Approach", """
+        <ul>
+          <li><b>Detection.</b> YOLOv8n over the COCO traffic classes, with class-agnostic NMS so one van is not simultaneously a car and a truck, and weights loaded from disk only, never fetched at runtime.</li>
+          <li><b>Tracking.</b> ByteTrack with a 45-frame track buffer and a 0.82 match threshold. Detections that live under three frames are dropped, and each track's class label is settled by a confidence-weighted majority vote, so ids and labels stop flickering.</li>
+          <li><b>Counting.</b> A vehicle counts when its box centroid crosses the drawn segment: once per track per direction, with a 3 px hysteresis band so jitter on the line cannot count the same car twice. Counts are kept per class and per direction, live at the playhead and for the whole clip.</li>
+          <li><b>Speed.</b> A four-point ground-plane homography calibrated on the road markings: 7.3 m across two 3.65 m lanes, 144 m along from sixteen 9 m dash cycles. Speed is a median of slopes over a sliding window, frame pairs whose box height changes out of proportion to their width are rejected as occlusion, acceleration is clamped to 8 m/s\u00b2, and every value is labelled an estimate.</li>
+          <li><b>Alerts.</b> Four rules: over the speed limit, excessive speed, wrong-way against the calibrated direction, and entry into a drawn restricted zone. Each alert carries the track, class, frame, timestamp and estimated speed, and clicking one seeks the video to that frame.</li>
+        </ul>"""),
+      ("03", "Result and limits", """
+        <p>On the 402-frame clip the tracker holds 68 tracks and the default line counts 18 crossings, 11 in one direction and 7 in the other. The four alert rules fire 11 times: 8 over the limit, 2 excessive, 1 restricted-zone entry and 0 wrong-way. Track #104 comes out at a median of 49.2 km/h and a maximum of 51.5.</p>
+        <p>What it is not: the speeds are geometric estimates from a homography, never checked against radar, and they get worse at the far edge of the calibration quad. Classes come from a COCO model. The demo runs on a 16-second cached clip, and that clip has no wrong-way driver, so the rule honestly reads zero until the calibrated direction is flipped. The counting and alert logic in the page is a JavaScript port of the Python modules, and the repository keeps a Node-versus-Python parity test so the two cannot quietly disagree.</p>"""),
+    ],
+    pipe=[("01", "Detect", "YOLOv8n, COCO traffic classes, local weights"),
+          ("02", "Track", "ByteTrack, persistent ids, per-track class vote"),
+          ("03", "Count", "Centroid crossing of a drawn line, by class and direction"),
+          ("04", "Estimate & alert", "4-point homography speed, four safety rules")],
+  ),
 ]
 
 CERT_ROWS = [
@@ -845,11 +877,11 @@ if __name__ == "__main__":
 # demo itself, so they render as project rows and palette entries with an
 # external href instead of generating a local case page here.
 DEMOS = [
-  dict(n="14", title="Quotation · عرض سعر", href="https://engadhamtamer.github.io/boq-to-quote/",
+  dict(n="15", title="Quotation · عرض سعر", href="https://engadhamtamer.github.io/boq-to-quote/",
        metric="Live", metric_label="public demo",
        stack="HTML · CSS · JavaScript · BOQ Costing Engine",
        short="A bill of quantities turned into a priced quotation for a fit-out contractor: every line costed from its material rate and labour hours, overhead and margin built on top, and the five rate assumptions changeable so the whole quote moves."),
-  dict(n="15", title="Sufra · سُفرة", href="https://engadhamtamer.github.io/sufra-restaurant-orders/",
+  dict(n="16", title="Sufra · سُفرة", href="https://engadhamtamer.github.io/sufra-restaurant-orders/",
        metric="Live", metric_label="public demo",
        stack="HTML · CSS · JavaScript · Live Queue Dispatch",
        short="An Arabic RTL restaurant ordering system: a storefront, a live kitchen screen, a courier app and a customer account, built around one idea — the delivery time is computed from the kitchen's real queue, and when the kitchen is full the site offers the next slot it can actually keep instead of over-promising."),
@@ -857,7 +889,7 @@ DEMOS = [
        metric="Live", metric_label="public demo",
        stack="HTML · CSS · JavaScript · Receivables & Aging Engine",
        short="Collections for a Cairo distributor: every invoice carries its days late and its aging bucket, a partial receipt prints the amount in Arabic words, a promise that passes its date turns broken and climbs the list, and the reminder message is generated from the invoice's own numbers instead of being typed."),
-  dict(n="16", title="Raseed · رصيد", href="https://engadhamtamer.github.io/raseed-stock-purchasing/",
+  dict(n="18", title="Raseed · رصيد", href="https://engadhamtamer.github.io/raseed-stock-purchasing/",
        metric="Live", metric_label="public demo",
        stack="HTML · CSS · JavaScript · Inventory & PO Engine",
        short="Stock and purchasing for a small hardware shop: every suggested order quantity shows its arithmetic, the draft purchase order is grouped by supplier, and receiving updates stock and writes a movement."),

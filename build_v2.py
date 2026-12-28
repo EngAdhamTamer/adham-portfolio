@@ -62,6 +62,7 @@ CATEGORIES = {
     "abdeen-barber-shop": ("live-erp", "Business & Live"),
     "elesnawy-automotive": ("live-erp", "Business & Live"),
     "midad-fitout-routing": ("live-erp", "Business & Live"),
+    "roadvision": ("edge-vision", "Edge & Vision"),
 }
 
 VISUALS = {
@@ -85,6 +86,13 @@ VISUALS = {
         "thumb": "assets/hieroglyph-detection-720.webp",
         "alt": "Weathered Egyptian temple limestone reliefs with precision instance segmentation contours",
         "caption": "YOLOv8n-seg · 235,436 Annotated Epigraphic Masks",
+    },
+    "roadvision": {
+        "hero": "assets/roadvision-1280.webp",
+        "fallback": "assets/roadvision-1280.jpg",
+        "thumb": "assets/roadvision-720.webp",
+        "alt": "Fixed-camera motorway frame with YOLOv8 bounding boxes, persistent track ids, homography speed estimates, the counting line and the restricted zone",
+        "caption": "YOLOv8n + ByteTrack \u00b7 Homography Speed & Four Alert Rules",
     },
     "miqyas": {
         "hero": "assets/miqyas-01-cv-replay.webp",
@@ -118,7 +126,7 @@ STACK_PROOF = {
     "Cloud and DevOps": ["ai-doctor-friend", "miqyas", "falkormg", "wordnet-falkordb", "cinematch"],
     "Edge and robotics": ["fire-edge", "smart-home-energy", "miqyas"],
     "Web": ["ai-doctor-friend", "abdeen-barber-shop", "elesnawy-automotive", "cinematch", "falkormg"],
-    "Business systems": ["miqyas", "elesnawy-automotive", "midad-fitout-routing", "abdeen-barber-shop", "demo-14", "demo-15", "demo-16", "demo-17"],
+    "Business systems": ["miqyas", "elesnawy-automotive", "midad-fitout-routing", "abdeen-barber-shop", "demo-15", "demo-16", "demo-17", "demo-18"],
 }
 
 
@@ -263,6 +271,7 @@ def topnav():
 
 
 def palette():
+    total_systems = len(PROJECTS) + len(DEMOS)
     proj_items = "".join(
         f'<li data-search="{html.escape(p["stack"] + " " + p["short"])}">'
         f'<a href="{p["slug"]}.html"><span class="n">{p["n"]}</span>'
@@ -281,7 +290,7 @@ def palette():
         f'<li><a href="index.html#{sid}"><span class="n">§</span>'
         f'<span class="t">{name}</span><span class="m">section</span></a></li>'
         for sid, name in [
-            ("work", "Selected work (16 systems)"),
+            ("work", f"Selected work ({total_systems} systems)"),
             ("award", "CU-AI NEXUS 2026 Recognition"),
             ("apex", "Apex Group"),
             ("about", "About, timeline & stack"),
@@ -290,7 +299,7 @@ def palette():
     )
     return f"""<dialog class="palette" id="palette" aria-label="Command palette">
   <form method="dialog" class="palette-head">
-    <input type="search" id="palette-input" placeholder="Search 16 systems, stacks (PyTorch, FalkorDB, Jetson…), or actions…" autocomplete="off" spellcheck="false">
+    <input type="search" id="palette-input" placeholder="Search {total_systems} systems, stacks (PyTorch, FalkorDB, Jetson…), or actions…" autocomplete="off" spellcheck="false">
     <kbd>esc</kbd>
   </form>
   <ul class="palette-list" id="palette-list">
@@ -303,7 +312,7 @@ def palette():
     <li><a href="{GH}" target="_blank" rel="noopener"><span class="n">↗</span><span class="t">GitHub</span><span class="m">EngAdhamTamer</span></a></li>
     <li><a href="{APEX}" target="_blank" rel="noopener"><span class="n">↗</span><span class="t">Apex Group</span><span class="m">apexerp.dev</span></a></li>
   </ul>
-  <p class="palette-foot"><span>↑↓ navigate · ↵ open · esc close</span><span>16 systems indexed</span></p>
+  <p class="palette-foot"><span>↑↓ navigate · ↵ open · esc close</span><span>{total_systems} systems indexed</span></p>
 </dialog>"""
 
 
