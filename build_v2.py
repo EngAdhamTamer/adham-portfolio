@@ -812,7 +812,8 @@ def build_case(p, prev, nxt):
         ext = href.startswith("http")
         attrs = ' target="_blank" rel="noopener"' if ext else ''
         cta_btns.append(f'<a class="{cls}" href="{href}"{attrs} data-magnet>{html.escape(lbl)} {"↗" if ext else "→"}</a>')
-    cta_btns.append('<button class="btn-ghost" type="button" data-copy="__URL__" data-copy-msg="Case link copied" data-cursor="copy" data-magnet>Copy case link</button>')
+    case_url = url(p["slug"] + ".html")
+    cta_btns.append(f'<button class="btn-ghost" type="button" data-copy="{case_url}" data-copy-msg="Case link copied" data-cursor="copy" data-magnet>Copy case link</button>')
 
     vis = VISUALS.get(p["slug"])
     if vis:
