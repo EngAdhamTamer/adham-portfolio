@@ -468,7 +468,7 @@ PROJECTS = [
     stack="Python \u00b7 YOLOv8n \u00b7 ByteTrack \u00b7 OpenCV \u00b7 FastAPI \u00b7 HTML5 Canvas",
     links=[("Live demo", "https://engadhamtamer.github.io/car-detection/"), ("GitHub", GH + "/car-detection")],
     metrics=[("402", "frames analysed"), ("68", "persistent tracks"), ("18", "line crossings"),
-             ("11", "safety alerts"), ("7.3 \u00d7 144 m", "road plane calibrated"), ("~75 ms", "recount in Python")],
+             ("11", "safety alerts"), ("144 m", "calibrated road length"), ("~75 ms", "recount in Python")],
     sections=[
       ("01", "Context", """
         <p>The camera was already on the gantry and the counting was still done by hand. A fixed view of a dual carriageway gives you most of what a traffic count needs \u2014 position, direction, and a road plane you can measure \u2014 provided you can keep one identity on each vehicle across frames.</p>
