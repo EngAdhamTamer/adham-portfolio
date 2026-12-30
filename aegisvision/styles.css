@@ -57,14 +57,15 @@ main{max-width:1240px;margin:0 auto;padding:26px 20px 60px}
 .video-wrap video{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain}
 .video-wrap.portrait video{max-height:76vh}
 .alert-banner{
-  position:absolute;left:50%;top:10px;transform:translate(-50%,-140%);
+  position:absolute;left:50%;top:10px;transform:translate(-50%,0);
   display:flex;align-items:center;gap:8px;
   background:linear-gradient(180deg,#ff3548,#c9102a);
   color:#fff;font-family:var(--mono);font-size:12px;letter-spacing:.06em;
   padding:7px 14px;border-radius:4px;white-space:nowrap;max-width:94%;
-  box-shadow:0 8px 24px rgba(255,53,72,.35);transition:transform .18s ease;
+  box-shadow:0 8px 24px rgba(255,53,72,.35);transition:opacity .16s ease, transform .16s ease;
+  opacity:0;pointer-events:none;z-index:5;
 }
-.alert-banner.on{transform:translate(-50%,0)}
+.alert-banner.on{opacity:1}
 .alert-icon{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink .7s steps(2,end) infinite}
 @keyframes blink{50%{opacity:.15}}
 .scanline{
