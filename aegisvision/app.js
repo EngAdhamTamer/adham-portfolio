@@ -206,7 +206,7 @@
     if (!el.video.ended) el.play.textContent = 'Resume';
   });
 
-  fetch('runs.json?v=20261230b')
+  fetch('runs.json?v=20261230c')
     .then(function (r) { return r.json(); })
     .then(function (data) {
       state.runs = data.runs;

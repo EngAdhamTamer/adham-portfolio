@@ -139,6 +139,7 @@ footer{padding:22px;text-align:center;color:var(--muted);font-size:12px;border-t
   .log .type{grid-area:type;font-size:13px;color:#ffd9dd;white-space:normal;overflow:visible}
   .log .conf{grid-area:conf;align-self:center;font-size:12px}
   .log .sev{grid-area:sev;justify-self:start;width:auto}
+  .log{max-height:none;overflow:visible}
   .kpi-strip{grid-template-columns:1fr}
   .plc-foot{flex-direction:column;align-items:flex-start;gap:4px}
   .kpi-value{font-size:25px}
