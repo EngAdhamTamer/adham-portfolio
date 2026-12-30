@@ -119,6 +119,14 @@
           "fps": "4.5 FPS"
         },
         {
+          "t": 2.5,
+          "inspected": 1,
+          "passed": 0,
+          "defects": 1,
+          "rate": "100.0%",
+          "fps": "4.5 FPS"
+        },
+        {
           "t": 7.0,
           "inspected": 4,
           "passed": 2,
