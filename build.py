@@ -893,4 +893,8 @@ DEMOS = [
        metric="Live", metric_label="public demo",
        stack="HTML · CSS · JavaScript · Inventory & PO Engine",
        short="Stock and purchasing for a small hardware shop: every suggested order quantity shows its arithmetic, the draft purchase order is grouped by supplier, and receiving updates stock and writes a movement."),
+  dict(n="19", title="AegisVision QC", href="aegisvision/index.html",
+       metric="8 items", metric_label="3 defects · 15 s run",
+       stack="HTML · CSS · JavaScript · Recorded Run Replay",
+       short="A recorded inspection run replayed as a factory control screen: the clip as the line feed, KPI tiles that advance with the video, a defect event log that appends at each alert, and a PLC panel firing the rejector, stack light and siren. Every figure on the page was read off the rendered clip's own HUD."),
 ]

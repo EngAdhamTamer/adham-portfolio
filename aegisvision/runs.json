@@ -1,0 +1,170 @@
+{
+  "note": "Every number below was read off the rendered clips in the project repo (frame-by-frame sampling of the HUD). Times are the moment the alert banner appears in the clip.",
+  "runs": [
+    {
+      "id": "line-01",
+      "label": "Line 01",
+      "title": "Packaging & Bottling QC",
+      "product": "Bottles / caps on conveyor",
+      "engine": "HYBRID",
+      "video": "showcase_15s_1280x720.mp4",
+      "aspect": "16:9",
+      "source": "assets/linkedin_showcase_15s.mp4 (1280x720, 15.00 s, 375 frames, 25 fps)",
+      "totals": {
+        "inspected": 8,
+        "passed": 5,
+        "defects": 3,
+        "defectRate": "37.5%",
+        "throughput": "7.9 FPS",
+        "latencyMs": 139
+      },
+      "checkpoints": [
+        {
+          "t": 0.0,
+          "inspected": 0,
+          "passed": 0,
+          "defects": 0,
+          "rate": "0.0%",
+          "fps": "9.2 FPS"
+        },
+        {
+          "t": 2.36,
+          "inspected": 0,
+          "passed": 0,
+          "defects": 0,
+          "rate": "0.0%",
+          "fps": "9.2 FPS"
+        },
+        {
+          "t": 6.36,
+          "inspected": 3,
+          "passed": 1,
+          "defects": 2,
+          "rate": "66.7%",
+          "fps": "7.2 FPS"
+        },
+        {
+          "t": 7.04,
+          "inspected": 4,
+          "passed": 2,
+          "defects": 2,
+          "rate": "50.0%",
+          "fps": "7.9 FPS"
+        },
+        {
+          "t": 13.16,
+          "inspected": 7,
+          "passed": 4,
+          "defects": 3,
+          "rate": "42.9%",
+          "fps": "7.6 FPS"
+        },
+        {
+          "t": 15.0,
+          "inspected": 8,
+          "passed": 5,
+          "defects": 3,
+          "rate": "37.5%",
+          "fps": "7.9 FPS"
+        }
+      ],
+      "events": [
+        {
+          "t": 2.4,
+          "item": "ID #102",
+          "type": "STRUCTURAL DEFECT",
+          "confidence": "96%",
+          "severity": "HIGH"
+        },
+        {
+          "t": 5.6,
+          "item": "ID #104",
+          "type": "STRUCTURAL DEFECT",
+          "confidence": "84%",
+          "severity": "HIGH"
+        },
+        {
+          "t": 12.6,
+          "item": "ID #108",
+          "type": "CRACK",
+          "confidence": "96%",
+          "severity": "HIGH"
+        }
+      ]
+    },
+    {
+      "id": "line-02",
+      "label": "Line 02",
+      "title": "Textiles & Fabric QC",
+      "product": "Woven fabric panels",
+      "engine": "HYBRID + BYTETRACK ROI",
+      "video": "showcase_9x16_1080x1920.mp4",
+      "aspect": "9:16",
+      "source": "assets/linkedin_showcase_9x16.mp4 (1080x1920, 15.00 s, 375 frames, 25 fps)",
+      "totals": {
+        "inspected": 8,
+        "passed": 4,
+        "defects": 4,
+        "defectRate": "50.0%",
+        "throughput": "4.5 FPS",
+        "latencyMs": null
+      },
+      "checkpoints": [
+        {
+          "t": 0.0,
+          "inspected": 0,
+          "passed": 0,
+          "defects": 0,
+          "rate": "0.0%",
+          "fps": "4.5 FPS"
+        },
+        {
+          "t": 7.0,
+          "inspected": 4,
+          "passed": 2,
+          "defects": 2,
+          "rate": "50.0%",
+          "fps": "4.7 FPS"
+        },
+        {
+          "t": 14.5,
+          "inspected": 8,
+          "passed": 4,
+          "defects": 4,
+          "rate": "50.0%",
+          "fps": "4.5 FPS"
+        }
+      ],
+      "events": [
+        {
+          "t": 2.72,
+          "item": "ID #102",
+          "type": "WEAVE DEFECT",
+          "confidence": "66%",
+          "severity": "MEDIUM"
+        },
+        {
+          "t": 6.04,
+          "item": "ID #104",
+          "type": "WEAVE DEFECT",
+          "confidence": "100%",
+          "severity": "HIGH"
+        },
+        {
+          "t": 9.52,
+          "item": "ID #106",
+          "type": "HOLE",
+          "confidence": "89%",
+          "severity": "HIGH"
+        },
+        {
+          "t": 14.64,
+          "item": "ID #109",
+          "type": "WEAVE DEFECT",
+          "confidence": "75%",
+          "severity": "MEDIUM"
+        }
+      ]
+    }
+  ]
+}

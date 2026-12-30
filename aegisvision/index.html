@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AegisVision QC — Recorded Inspection Run</title>
+<meta name="description" content="AegisVision QC: a recorded defect-detection run replayed in a factory control screen. Static demo, no server.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="dot"></span>
+    <span class="brand-name">AEGISVISION QC</span>
+    <span class="brand-sub">Real-time industrial quality control</span>
+  </div>
+  <div class="topbar-right">
+    <span class="pill" id="statusPill">REPLAY</span>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Defect detection on a running production line</h1>
+    <p class="honest">
+      This page replays one recorded inspection run inside the dashboard, it is not a live upload demo.
+      The live system runs on a factory line with real cameras and PLC signals.
+    </p>
+  </section>
+
+  <section class="switcher" role="tablist" aria-label="Line selector" id="switcher"></section>
+
+  <section class="grid">
+    <div class="panel feed">
+      <div class="panel-head">
+        <span class="panel-title">LINE FEED</span>
+        <span class="panel-meta" id="feedMeta"></span>
+      </div>
+      <div class="video-wrap" id="videoWrap">
+        <video id="video" playsinline muted preload="metadata"></video>
+        <div class="alert-banner" id="alertBanner" aria-live="polite">
+          <span class="alert-icon"></span><span id="alertText"></span>
+        </div>
+        <div class="scanline"></div>
+      </div>
+      <div class="controls">
+        <button id="playBtn" class="btn primary" type="button">Play run</button>
+        <button id="restartBtn" class="btn" type="button">Restart</button>
+        <div class="timeline" id="timeline" aria-hidden="true"></div>
+        <span class="clock" id="clock">00:00.00</span>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="panel">
+        <div class="panel-head"><span class="panel-title">LINE KPIs</span><span class="panel-meta" id="kpiMeta"></span></div>
+        <div class="kpis">
+          <div class="kpi"><span class="kpi-label">Inspected</span><span class="kpi-value" id="kInspected">0</span></div>
+          <div class="kpi ok"><span class="kpi-label">Passed</span><span class="kpi-value" id="kPassed">0</span></div>
+          <div class="kpi bad"><span class="kpi-label">Defects found</span><span class="kpi-value" id="kDefects">0</span></div>
+          <div class="kpi warn"><span class="kpi-label">Defect rate</span><span class="kpi-value" id="kRate">0.0%</span></div>
+        </div>
+        <div class="kpi-strip">
+          <div><span class="kpi-label">Engine</span><span class="kpi-small" id="kEngine">—</span></div>
+          <div><span class="kpi-label">Throughput</span><span class="kpi-small" id="kFps">—</span></div>
+          <div><span class="kpi-label">Latency</span><span class="kpi-small" id="kLatency">—</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><span class="panel-title">PLC / EDGE CONTROL</span><span class="panel-meta">COILS + REGISTERS</span></div>
+        <ul class="plc" id="plc">
+          <li data-coil="001"><span class="coil-name">COIL 001 · Rejector solenoid</span><span class="led" id="led001"></span></li>
+          <li data-coil="002"><span class="coil-name">COIL 002 · Stack light</span><span class="led" id="led002"></span></li>
+          <li data-coil="003"><span class="coil-name">COIL 003 · Audible siren</span><span class="led" id="led003"></span></li>
+        </ul>
+        <div class="plc-foot">
+          <span class="kpi-label">Last trigger</span><span class="kpi-small" id="plcLast">no defect yet</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel log-panel">
+    <div class="panel-head">
+      <span class="panel-title">DEFECT EVENT LOG</span>
+      <span class="panel-meta" id="logMeta">0 events</span>
+    </div>
+    <div class="log-head">
+      <span>TIME</span><span>ITEM</span><span>DEFECT</span><span>CONF</span><span>SEV</span>
+    </div>
+    <ul class="log" id="log"></ul>
+    <p class="log-empty" id="logEmpty">Rows append as the alert banner fires in the clip.</p>
+  </section>
+
+  <section class="panel notes">
+    <div class="panel-head"><span class="panel-title">WHAT THIS IS</span></div>
+    <p>
+      Both clips are 15-second renders of the model running over real conveyor footage, recorded by the project's own
+      showcase renderer. This page plays those clips and re-derives the counters, the alert banner and the PLC panel from
+      the numbers burned into them, at the moment they appear.
+    </p>
+    <p class="muted" id="sourceNote"></p>
+  </section>
+</main>
+
+<footer>
+  <span>AegisVision QC — static demo, no server, no upload.</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
