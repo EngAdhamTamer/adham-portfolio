@@ -166,9 +166,7 @@
       fireEvent(evs[state.eventIdx]);
       state.eventIdx++;
     }
-    if (!v.paused && !v.ended) {
-      state.timer = window.requestAnimationFrame(tick);
-    }
+
   }
 
   function play() {
@@ -176,7 +174,7 @@
     if (v.ended) { v.currentTime = 0; state.eventIdx = 0; resetView(); }
     v.play().then(function () {
       el.play.textContent = 'Pause';
-      state.timer = window.requestAnimationFrame(tick);
+      tick();
     }).catch(function () {
       el.play.textContent = 'Play run';
     });
@@ -205,7 +203,6 @@
   });
 
   el.video.addEventListener('pause', function () {
-    window.cancelAnimationFrame(state.timer);
     if (!el.video.ended) el.play.textContent = 'Resume';
   });
 
@@ -214,6 +211,7 @@
     .then(function (data) {
       state.runs = data.runs;
       selectRun(state.runs[0]);
+      window.setInterval(tick, 100);
     })
     .catch(function (err) {
       el.feedMeta.textContent = 'data/runs.json failed to load';
