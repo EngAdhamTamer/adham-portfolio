@@ -133,7 +133,7 @@ footer{padding:22px;text-align:center;color:var(--muted);font-size:12px;border-t
   .kpi-value{font-size:25px}
   .video-wrap video{max-height:52vh}
   .video-wrap.portrait video{max-height:62vh}
-  .alert-banner{font-size:10.5px;padding:6px 10px}
+  .alert-banner{font-size:10.5px;padding:6px 10px;white-space:normal;text-align:center;line-height:1.3;width:max-content;max-width:86%}
   .brand-sub{display:none}
 }
 @media (prefers-reduced-motion:reduce){
